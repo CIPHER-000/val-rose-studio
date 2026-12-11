@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { profile } from "@/lib/gallery";
 
@@ -58,7 +59,10 @@ export const metadata: Metadata = {
     images: ["/assets/hero/hero-1200.webp"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [{ url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/brand/icon-180.png", sizes: "180x180", type: "image/png" }],
+  },
   other: { "tiktok:profile": profile.tiktok },
 };
 
@@ -73,7 +77,11 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        {/* Vercel Web Analytics — page views only, no cookies, fails silently. */}
+        <Analytics />
+      </body>
     </html>
   );
 }
