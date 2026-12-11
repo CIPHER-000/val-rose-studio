@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import AnalyticsGate from "@/components/AnalyticsGate";
 import "./globals.css";
 import { profile } from "@/lib/gallery";
 
@@ -79,8 +79,8 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {children}
-        {/* Vercel Web Analytics — page views only, no cookies, fails silently. */}
-        <Analytics />
+        {/* Vercel Web Analytics — opt out per device at /notrack. */}
+        <AnalyticsGate />
       </body>
     </html>
   );

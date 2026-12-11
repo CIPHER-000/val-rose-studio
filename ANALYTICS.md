@@ -70,7 +70,17 @@ Without those variables the page renders an explicit "not configured" notice and
 
 Both are documented at https://vercel.com/docs/analytics/web-analytics-api and authenticated with a bearer token.
 
-## 4. Verification performed
+## 4. Excluding your own visits
+
+IP blocking does not work here: phones change address constantly, and the Hobby plan has no IP exclusion. Instead the site carries a per-device opt-out cookie, checked in the browser through the official `beforeSend` hook (`components/AnalyticsGate.tsx`).
+
+**To opt a device out, open `https://val-rose-studio.vercel.app/notrack` once.** It sets `vr_notrack=1` for two years and sends you back to the home page. From then on that browser reports nothing, whatever network it is on. `?notrack=1` on any URL does the same thing.
+
+To undo it, clear that site's cookies in the browser.
+
+This does not hide past traffic — analytics already stored cannot be deleted on the Hobby plan, so early days will still show your own visits.
+
+## 5. Verification performed
 
 Everything below was checked against the live deployment, not the local build.
 
