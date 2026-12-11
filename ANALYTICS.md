@@ -72,15 +72,28 @@ Both are documented at https://vercel.com/docs/analytics/web-analytics-api and a
 
 ## 4. Verification performed
 
+Everything below was checked against the live deployment, not the local build.
+
 | Check | Result |
 | --- | --- |
-| Package installed | `@vercel/analytics@2.0.1` in `dependencies` |
+| Package installed | `@vercel/analytics@1.5.0` — **pinned deliberately, see note below** |
 | Integrated once, in root layout | `app/layout.tsx`, App Router entry point `@vercel/analytics/next` |
-| Code shipped to the client | `vaq` present in `.next/static/chunks/app/layout-*.js` |
-| Production build | `next build` passes; home page bundle unchanged at 56.7 kB, `/admin/analytics` server-rendered |
+| Script injected and page view sent | `<script src="/_vercel/insights/script.js">` appears ~1.5 s after load; `insights/view` request fires |
+| Analytics enabled on the project | `features.webAnalytics: true` |
+| Production build | `next build` passes; home page bundle unchanged at 56.7 kB; `/admin/analytics` server-rendered |
 | Deployed | `https://val-rose-studio.vercel.app`, HTTP 200, title and content unchanged |
-| Insights script served | `GET /_vercel/insights/script.js` → 200, 4,518 bytes |
-| Dashboard protected | `GET /admin/analytics` → **401** |
-| Query API reachable | authenticated call returns `web_analytics_not_enabled` — endpoint exists, project needs enabling |
+| Dashboard protected | `GET /admin/analytics` → **401** without credentials |
+| Dashboard data | live: visitors, page views, today's figures, daily chart, top pages (`/`), countries (`NG`), devices (`desktop`), browsers (`Chrome`) |
+| Query API | `visits/count` and `visits/aggregate?by=day` both return rows |
+
+### Package version note
+
+`@vercel/analytics@2.0.1` is currently on npm and installs by default, but it **does not work** in this project: `window.va` is created and a page view is queued, yet the component never appends `insights/script.js` and no request is ever sent — silently, with no console error. Pinning to `1.5.0` fixed it immediately. Do not upgrade past 1.x without re-running the check above.
+
+### Two API quirks the dashboard compensates for
+
+- **`until` is exclusive and snapped to days.** Asking for "up to now" returns yesterday's window and silently drops today. The code queries one day past today instead.
+- **Time buckets are keyed `timestamp`, not `day`.** The row key falls back to `timestamp` and trims it to `YYYY-MM-DD`.
+
 
 Page views being **recorded** cannot be confirmed until the Enable step above is done. Once it is, the Vercel dashboard is the source of truth, and `/admin/analytics` lights up as soon as the three environment variables are set.

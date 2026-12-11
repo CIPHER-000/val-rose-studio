@@ -50,8 +50,12 @@ function num(value: unknown): number {
 }
 
 function keyOf(row: Record<string, unknown>, dimension: string): string {
-  const text = String(row[dimension] ?? row.groupId ?? "");
-  return text.length > 0 ? text : "(not set)";
+  const raw = row[dimension] ?? row.timestamp ?? row.groupId ?? "";
+  const text = String(raw);
+  if (!text) return "(not set)";
+  // Time buckets come back as an ISO timestamp; show the date part only.
+  const iso = text.match(/^(\d{4}-\d{2}-\d{2})T/);
+  return iso ? iso[1] : text;
 }
 
 type ApiResult = { data: unknown[] | Record<string, unknown> | null; error: string | null };
@@ -72,7 +76,7 @@ async function query(
     const res = await fetch(`${API}/${path}?${search.toString()}`, {
       headers: { authorization: `Bearer ${token}` },
       // Short cache: fresh enough to be useful, cheap enough to be safe.
-      next: { revalidate: 300 },
+      next: { revalidate: 60 },
     });
     const body = (await res.json().catch(() => null)) as
       | { data?: unknown; error?: { code?: string; message?: string } }
@@ -129,20 +133,23 @@ export async function getAnalyticsSnapshot(days = 30): Promise<AnalyticsSnapshot
   if (!analyticsConfigured()) return null;
 
   const now = new Date();
+  // Vercel snaps each range to whole days and treats `until` as exclusive, so
+  // asking for "up to now" silently drops today. Extend one day past today.
+  const until = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
   const startOfToday = new Date(now);
   startOfToday.setHours(0, 0, 0, 0);
 
   const [totals, today, daily, countries, referrers, pages, devices, browsers] =
     await Promise.all([
-      count(since, now),
-      count(startOfToday, now),
-      breakdown("day", since, now, 90),
-      breakdown("country", since, now, 8),
-      breakdown("referrerHostname", since, now, 8),
-      breakdown("requestPath", since, now, 8),
-      breakdown("deviceType", since, now, 5),
-      breakdown("browserName", since, now, 5),
+      count(since, until),
+      count(startOfToday, until),
+      breakdown("day", since, until, 90),
+      breakdown("country", since, until, 8),
+      breakdown("referrerHostname", since, until, 8),
+      breakdown("requestPath", since, until, 8),
+      breakdown("deviceType", since, until, 5),
+      breakdown("browserName", since, until, 5),
     ]);
 
   const apiError =
