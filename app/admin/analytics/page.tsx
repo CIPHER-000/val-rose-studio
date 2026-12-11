@@ -141,8 +141,33 @@ export default async function AnalyticsPage() {
     );
   }
 
-  const { totals, today, daily, countries, referrers, pages, devices, browsers, days } = snapshot;
+  const { totals, today, daily, countries, referrers, pages, devices, browsers, days, apiError } = snapshot;
   const busiest = daily.reduce((m, d) => Math.max(m, d.visitors), 0);
+
+  if (apiError) {
+    const message =
+      apiError === "web_analytics_not_enabled"
+        ? "Vercel confirms the credentials work, but Web Analytics is not enabled for this project yet. Enable it in the Vercel dashboard under Analytics, then reload this page."
+        : apiError === "not_configured"
+          ? "The analytics environment variables are missing on this deployment."
+          : apiError.startsWith("http_401") || apiError.startsWith("http_403")
+            ? "Vercel rejected the access token. It may have expired — replace VERCEL_ACCESS_TOKEN in the project settings."
+            : `The analytics API returned an error (${apiError}). No figures are shown rather than stale or invented ones.`;
+
+    return (
+      <main className="mx-auto max-w-3xl px-6 py-24">
+        <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--muted)]">Val Rose Studio</p>
+        <h1 className="mt-2 font-display text-3xl text-[var(--ink)]">Traffic analytics</h1>
+        <div className="mt-8 border border-[var(--accent)]/40 bg-[var(--shell)] p-6">
+          <p className="text-sm leading-relaxed text-[var(--ink)]">{message}</p>
+          <p className="mt-4 text-xs text-[var(--muted)]">
+            Collected page views are always readable in the Vercel dashboard under Project → Analytics.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-20">

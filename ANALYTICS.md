@@ -51,6 +51,14 @@ It shows total visitors and page views, today's figures, a daily activity chart,
 
 The token is only ever read inside `lib/analytics/vercel-analytics.ts`, which is marked `server-only`, so it cannot be bundled into client JavaScript. Responses are cached for 5 minutes to keep the dashboard cheap.
 
+**Status: all three variables are already set on the project** (production, preview and development). `VERCEL_ACCESS_TOKEN` currently holds the CLI's session token, which expires after a few hours — replace it with a long-lived token from https://vercel.com/account/tokens when convenient, otherwise the dashboard will report `http_403` once it lapses.
+
+| Variable | Value in use | Where to get a permanent one |
+| --- | --- | --- |
+| `VERCEL_ACCESS_TOKEN` | CLI session token (expires) | https://vercel.com/account/tokens |
+| `VERCEL_PROJECT_ID` | `prj_Df1oISdBxKTV5BSWhLt5y9yYgWLV` | fixed |
+| `VERCEL_TEAM_ID` | `team_sUV6oLiQ0MA18abIShaOCqXL` | fixed |
+
 Without those variables the page renders an explicit "not configured" notice and links to the Vercel dashboard. It never shows placeholder numbers — every figure on that page comes from the API at request time, and an API failure shows an error state rather than stale data.
 
 ### Why not build this on the browser package?
