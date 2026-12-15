@@ -829,6 +829,20 @@ export const works: Work[] = [
 
 export const films: Film[] = [
   {
+    "id": "lifestyle-7714670129832856839",
+    "title": "Morning Sunshine \u2014 A Refreshing Walk",
+    "category": "lifestyle",
+    "postUrl": "https://www.tiktok.com/@valrose.studio0/video/7714670129832856839",
+    "src": "/assets/lifestyle/lifestyle-7714670129832856839.mp4"
+  },
+  {
+    "id": "beauty-7711807847352388872",
+    "title": "Clear Skin — Three-Step Oily Routine",
+    "category": "skincare",
+    "postUrl": "https://www.tiktok.com/@valrose.studio0/video/7711807847352388872",
+    "src": "/assets/skincare/beauty-7711807847352388872.mp4"
+  },
+  {
     "id": "beauty-7705255935966547207",
     "title": "Morning Glow \u2014 Squalane Routine",
     "category": "skincare",
@@ -864,6 +878,6 @@ export const profile = {
   handle: '@valrose.studio0',
   tiktok: 'https://www.tiktok.com/@valrose.studio0',
   email: 'valrose.model@gmail.com',
-  followers: '1.2K',
-  likes: '17.8K',
+  followers: '1.8K',
+  likes: '19.9K',
 };

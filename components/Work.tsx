@@ -23,6 +23,13 @@ const CATEGORY_LABEL: Record<string, string> = {
   lifestyle: "Lifestyle",
 };
 
+const FILM_CATEGORY_LABEL: Record<string, string> = {
+  skincare: "Beauty",
+  haircare: "Haircare",
+  fashion: "Fashion",
+  lifestyle: "Lifestyle",
+};
+
 /* ---------------------------------------------------------------- film card */
 
 function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
@@ -169,7 +176,7 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
       <div className="mt-3 flex items-center justify-between gap-3">
         <span className="text-sm">{film.title}</span>
         <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted">
-          {film.category === "skincare" ? "Beauty" : film.category === "haircare" ? "Haircare" : "Fashion"}
+          {FILM_CATEGORY_LABEL[film.category] ?? "Fashion"}
         </span>
       </div>
     </div>
@@ -286,12 +293,14 @@ export default function Work() {
               </span>
             </div>
           </Reveal>
-          <div className="rail mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+          {/* One line, always. Four films fill the rail on desktop and any further
+              films stay reachable by scrolling, so the page never grows a second row. */}
+          <div className="rail rail-visible -mx-6 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:px-0">
             {films.map((f, i) => (
               <Reveal
                 key={f.id}
                 delay={0.04 * i}
-                className="w-[76vw] shrink-0 snap-start sm:w-[46vw] lg:w-full lg:shrink"
+                className="w-[76vw] shrink-0 snap-start sm:w-[46vw] lg:w-[calc((100%-60px)/4)]"
               >
                 <FilmCard film={f} onOpen={() => setViewer({ kind: "video", film: f })} />
               </Reveal>

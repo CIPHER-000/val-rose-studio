@@ -46,6 +46,8 @@ POSTS = {
 }
 
 VIDEOS = {
+    "lifestyle-7714670129832856839": ("7714670129832856839", "Morning Sunshine — A Refreshing Walk", "lifestyle"),
+    "beauty-7711807847352388872": ("7711807847352388872", "Clear Skin — Three-Step Oily Routine", "skincare"),
     "beauty-7705255935966547207": ("7705255935966547207", "Morning Glow — Squalane Routine", "skincare"),
     "beauty-7707596540352744712": ("7707596540352744712", "Bone & Bees — Tallow & Honey", "skincare"),
     "haircare-7709816611305262344": ("7709816611305262344", "Get Ready — Skin & Hair", "haircare"),
