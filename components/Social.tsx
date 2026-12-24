@@ -2,13 +2,15 @@ import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/gallery";
 import Reveal from "./Reveal";
 
-const STATS = [
-  { label: "Platform", value: "TikTok", sub: profile.handle, href: profile.tiktok },
-  { label: "Followers", value: profile.followers, sub: "As published" },
-  { label: "Likes", value: profile.likes, sub: "Across all posts" },
-];
+type SocialProps = { stats?: { followers: string; likes: string } };
 
-export default function Social() {
+export default function Social({ stats }: SocialProps) {
+  const STATS = [
+    { label: "Platform", value: "TikTok", sub: profile.handle, href: profile.tiktok },
+    { label: "Followers", value: stats?.followers ?? profile.followers, sub: "As published" },
+    { label: "Likes", value: stats?.likes ?? profile.likes, sub: "Across all posts" },
+  ];
+
   return (
     <section id="social" className="grain border-t border-line bg-shell">
       <div className="mx-auto max-w-editorial px-6 py-20 md:px-10 md:py-28">

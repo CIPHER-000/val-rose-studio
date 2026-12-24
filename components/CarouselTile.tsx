@@ -58,11 +58,14 @@ export default function CarouselTile({
   const preload = useCallback(() => {
     if (warmed.current) return;
     warmed.current = true;
+    // Warm the AVIF files the <picture> will actually pick; older browsers that
+    // do not support AVIF simply skip this and fall back to WebP on render.
+    const avif = (s: string) => s.replace(/\.webp/g, ".avif");
     for (const img of images.slice(1)) {
       const el = new window.Image();
       el.sizes = sizes;
-      el.srcset = img.srcSet;
-      el.src = img.src;
+      el.srcset = avif(img.srcSet);
+      el.src = avif(img.src);
     }
   }, [images, sizes]);
 

@@ -5,17 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F7E9E5",
-        shell: "#FBF2EF",
-        panel: "#F0D8D4",
-        deep: "#E7C6C1",
-        white: "#FDF8F6",
+        paper: "#F6E8E4",
+        shell: "#F7EDE9",
+        panel: "#EDD5D1",
+        deep: "#E2C1BC",
+        white: "#FBF4F1",
         ink: "#241614",
         muted: "#7D6660",
-        line: "#E5CCC7",
+        line: "#E2C8C3",
         accent: "#AE5A66",
-        blush: "#EFDCD9",
+        blush: "#EEDACF",
         rose: "#C87F89",
+        steel: "#4E5454",
+        silver: {
+          50: "#E4E8E8",
+          100: "#CCD1D1",
+          200: "#C0C6C6",
+          300: "#B0B6B6",
+          400: "#99A0A0",
+        },
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

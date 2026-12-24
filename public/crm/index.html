@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach CRM — Valentina Rose Studio</title>
+<style>
+  :root{
+    --ink:#1D1310; --ink-2:#2A1D18; --line-dark:#3A2A22;
+    --cream:#F7F0EA; --paper:#FFFCFA; --line:#E6D6C9; --line-soft:#F0E4DA;
+    --bronze:#5A321C; --sienna:#8B4B2A; --beige:#D9B8A1; --muted:#8A6F5F; --text:#2A1A12;
+    --green:#2F6B44; --green-bg:#E4F0E6; --amber:#8A5A12; --amber-bg:#FBEFD9;
+    --grey:#6E6259; --grey-bg:#EFEAE5; --red:#93202F; --red-bg:#F8E3E5; --blue:#2C5C7E; --blue-bg:#E2EDF4;
+    --sidebar-w:266px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{height:100%}
+  body{margin:0;background:var(--cream);color:var(--text);font-size:13.5px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+
+  /* ============ shell ============ */
+  .app{display:grid;grid-template-columns:var(--sidebar-w) 1fr;height:100vh}
+  .app.collapsed{grid-template-columns:0 1fr}
+  /* the sheet panel can be closed so every column of the grid gets the width */
+  .app.nav-off{grid-template-columns:1fr}
+  .app.nav-off .sidebar{display:none}
+  .app.nav-off #btnNav{display:inline-flex}
+  #btnNav{display:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;
+    font-size:15px;line-height:1;flex:none}
+
+  /* ============ sidebar ============ */
+  .sidebar{background:linear-gradient(180deg,#22160F,#1A110D);color:var(--cream);
+    display:flex;flex-direction:column;border-right:1px solid var(--line-dark);overflow:hidden}
+  .brand{display:flex;align-items:center;gap:10px;padding:16px 14px 14px 18px;border-bottom:1px solid #33241c}
+  .brand img{height:26px;width:auto;filter:brightness(0) invert(0.96)}
+  .brand div b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#EADFD7}
+  .brand div span{display:block;font-size:10.5px;color:#9A8579;margin-top:2px}
+  .btn-collapse{margin-left:auto;flex:none;width:26px;height:26px;display:grid;place-items:center;
+    border:1px solid #3E2A20;background:#2A1D17;color:#C9A98F;border-radius:7px;cursor:pointer;
+    font:inherit;font-size:13px;line-height:1;padding:0}
+  .btn-collapse:hover{background:#3E2A20;color:#fff;border-color:#5A4030}
+  .sidenav{flex:1;overflow:auto;padding:14px 12px 10px}
+  .sidenav h6{margin:0 0 8px 8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8B7466}
+  .sheetitem{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;
+    color:#D9CCC3;border:1px solid transparent}
+  .sheetitem:hover{background:#2A1D17}
+  .sheetitem.active{background:#33231B;border-color:#4A342A;color:#fff}
+  .sheetitem .ico{width:16px;height:16px;border-radius:4px;background:#3E2A20;margin-top:2px;flex:none;
+    display:grid;place-items:center;font-size:9px;color:#C9A98F}
+  .sheetitem.active .ico{background:var(--sienna);color:#fff}
+  .sheetitem .nm{flex:1;min-width:0}
+  .sheetitem .nm b{display:block;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheetitem .nm span{display:block;font-size:10.5px;color:#96806F;margin-top:2px}
+  .sheetitem .del{opacity:0;border:0;background:transparent;color:#B98E72;cursor:pointer;font-size:14px;
+    line-height:1;padding:2px 4px;border-radius:4px}
+  .sheetitem:hover .del{opacity:1}
+  .sheetitem .del:hover{background:#4A2C21;color:#F0C9B2}
+  .sidebar-foot{border-top:1px solid #33241c;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #4A342A;background:#2E2019;color:#EADFD7;
+    padding:9px 12px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .btn:hover{background:#3A2A20}
+  .btn.primary{background:var(--sienna);border-color:var(--sienna);color:#fff}
+  .btn.primary:hover{background:#9A5630}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  /* ============ main ============ */
+  main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100vh;overflow:hidden;background:var(--cream)}
+  .topbar,.tabsbar,.filterbar,.statusbar{flex:0 0 auto}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--paper);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .crumbs{display:flex;align-items:center;gap:8px;min-width:0}
+  .crumbs .sw{width:26px;height:26px;border-radius:7px;background:var(--beige);color:var(--bronze);
+    display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+  .crumbs b{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+  .crumbs span{color:var(--muted);font-size:12.5px}
+  .spacer{flex:1}
+  .search{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);
+    border-radius:999px;padding:7px 13px;min-width:240px;flex:0 1 340px}
+  .search input{border:0;background:transparent;outline:0;font:inherit;width:100%;color:var(--ink)}
+  .ghost{font:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--bronze);
+    border-radius:8px;padding:7px 11px;font-size:12px}
+  .ghost:hover{background:var(--cream)}
+
+  /* one row of tabs, never three: the strip scrolls sideways and the numbered
+     families collapse into a single grouped pill with a menu */
+  .tabsbar{position:relative;display:flex;align-items:center;gap:6px;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:0 12px 0 20px;min-height:40px}
+  .tabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .tabs::-webkit-scrollbar{height:0}
+  .tabs.ovf{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+  .tabmore{flex:0 0 auto;font:inherit;font-size:11.5px;color:var(--bronze);cursor:pointer;
+    background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .tabmore:hover{background:#F4E6DB}
+  .tabmore[hidden]{display:none}
+  .tabmenu{position:absolute;top:calc(100% - 2px);right:12px;z-index:60;background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(60,40,25,.18);
+    padding:8px;min-width:270px;max-width:min(360px,92vw);max-height:62vh;overflow:auto}
+  .tabmenu[hidden]{display:none}
+  .tabmenu input{width:100%;font:inherit;font-size:12.5px;color:var(--ink);background:var(--cream);
+    border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:0;margin-bottom:6px}
+  .tabmenu input:focus{border-color:var(--beige)}
+  .tabmenu .grp{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding:9px 9px 4px}
+  .tabmenu button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;
+    border:0;background:transparent;font:inherit;font-size:12.8px;color:var(--ink);text-align:left;
+    padding:7px 9px;border-radius:7px;cursor:pointer}
+  .tabmenu button:hover{background:var(--cream)}
+  .tabmenu button.on{background:#FBF1E9;color:var(--bronze);font-weight:600}
+  .tabmenu button em{font-style:normal;color:var(--muted);font-size:11px;flex:none}
+  .tabmenu button[hidden],.tabmenu .grp[hidden],.tabmenu .tabgrp[hidden]{display:none}
+
+  /* ---- status summary ---- */
+  .statstrip{flex:0 0 auto;display:flex;align-items:stretch;gap:8px;padding:10px 20px;
+    background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;
+    scrollbar-width:thin}
+  .statstrip .colname{display:flex;flex-direction:column;justify-content:center;padding-right:6px;
+    border-right:1px solid var(--line);margin-right:2px;flex:0 0 auto}
+  .statstrip .colname span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .statstrip .colname b{font-size:11.5px;color:var(--bronze);font-weight:600;margin-top:3px;white-space:nowrap}
+  .statcard{flex:0 0 auto;min-width:96px;border:1px solid var(--line);background:var(--paper);
+    border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;
+    display:flex;flex-direction:column;gap:1px;transition:border-color .15s,background .15s,transform .12s}
+  .statcard:hover{border-color:var(--beige);transform:translateY(-1px)}
+  .statcard b{font-family:Georgia,serif;font-size:19px;line-height:1.1;color:var(--ink);font-weight:400}
+  .statcard span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .statcard.on{border-color:var(--bronze);background:#FBF1E9}
+  .statcard.on b{color:var(--bronze)}
+  .statbar{flex:1 1 auto;min-width:120px;display:flex;align-items:center;gap:8px}
+  .statbar .track{flex:1;height:7px;border-radius:99px;overflow:hidden;display:flex;background:var(--line-soft)}
+  .statbar .seg{height:100%}
+  .statbar .pct{font-size:11px;color:var(--muted);white-space:nowrap}
+  .tab{border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;
+    padding:11px 11px 10px;border-bottom:2px solid transparent;white-space:nowrap;flex:0 0 auto}
+  .tab:hover{color:var(--bronze)}
+  .tab.on{color:var(--bronze);border-bottom-color:var(--sienna);font-weight:600}
+  .tab.group{color:#8A6A54;border-bottom-color:transparent}
+  .tab.group:hover{color:var(--bronze)}
+  .tab.group.on{color:var(--bronze)}
+  .tab em{font-style:normal;color:#A98E7C;font-size:11px;margin-left:6px}
+
+  .filterbar{display:flex;gap:8px;align-items:center;padding:10px 20px;background:var(--paper);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .filterbar .lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .fchip{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:999px;
+    padding:5px 11px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+  .fchip.on{background:var(--bronze);border-color:var(--bronze);color:var(--cream)}
+  .fselect{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 9px;
+    font:inherit;font-size:12px;color:var(--text)}
+
+  .gridwrap{flex:1 1 auto;min-height:0;overflow:auto;position:relative;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--beige) transparent}
+  .gridwrap::-webkit-scrollbar{width:11px;height:11px}
+  .gridwrap::-webkit-scrollbar-thumb{background:#DCC4B2;border-radius:8px;border:3px solid var(--cream)}
+  .gridwrap::-webkit-scrollbar-thumb:hover{background:var(--beige)}
+  .gridwrap::-webkit-scrollbar-track{background:transparent}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper)}
+  thead th{position:sticky;top:0;z-index:3;background:#FBF5F1;text-align:left;font-size:10px;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600;
+    padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+  thead th:first-child{left:0;z-index:4}
+  thead th:hover{color:var(--bronze)}
+  thead th .arrow{color:var(--sienna);font-size:9px;margin-left:5px}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;
+    max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.8px}
+  tbody td:first-child{position:sticky;left:0;z-index:1;background:inherit;
+    box-shadow:1px 0 0 var(--line-soft);max-width:250px}
+  tbody tr{background:var(--paper);cursor:pointer}
+  tbody tr:nth-child(even) td{background:#FDF8F4}
+  tbody tr:hover td{background:#FFF4EB}
+  tbody tr.sel td{background:#FBEADF}
+  td.pri{font-weight:600;color:var(--ink)}
+  td.pri small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+  .pill{display:inline-block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;
+    padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pill.p-green{background:var(--green-bg);color:var(--green)}
+  .pill.p-amber{background:var(--amber-bg);color:var(--amber)}
+  .pill.p-grey{background:var(--grey-bg);color:var(--grey)}
+  .pill.p-red{background:var(--red-bg);color:var(--red)}
+  .pill.p-blue{background:var(--blue-bg);color:var(--blue)}
+  .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:40px}
+  .empty h3{margin:0 0 8px;font-family:Georgia,serif;font-weight:400;font-size:20px;color:var(--bronze)}
+  .statusbar{display:flex;align-items:center;gap:10px;padding:8px 20px;border-top:1px solid var(--line);
+    background:var(--paper);font-size:11.5px;color:var(--muted)}
+  .statusbar .spacer{flex:1}
+
+  /* ============ detail pane ============ */
+  .pane{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--cream);
+    border-left:1px solid var(--line);transform:translateX(102%);transition:transform .24s cubic-bezier(.22,1,.36,1);
+    z-index:60;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(40,20,10,.10)}
+  .pane.on{transform:none}
+  .pane-head{padding:16px 20px;background:var(--paper);border-bottom:1px solid var(--line);position:relative}
+  .pane-head .eyebrow{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  .pane-head h3{margin:6px 0 2px;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--bronze);
+    line-height:1.2;padding-right:34px}
+  .pane-head .sub{font-size:12px;color:var(--muted)}
+  .pane-close{position:absolute;top:12px;right:14px;border:0;background:transparent;color:var(--muted);
+    font-size:20px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:6px}
+  .pane-close:hover{background:var(--cream);color:var(--bronze)}
+  .pane-body{overflow:auto;padding:16px 20px 70px}
+  .fld{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .fld dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .fld dd{margin:0;min-width:0}
+  .fld .val{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55;color:var(--ink)}
+  .fld input,.fld textarea{width:100%;font:inherit;font-size:13px;color:var(--ink);background:var(--paper);
+    border:1px solid var(--line);border-radius:7px;padding:7px 9px;resize:vertical}
+  .fld input:focus,.fld textarea:focus{outline:2px solid var(--beige);outline-offset:1px}
+  .fld a{color:var(--sienna)}
+  .fld .pick{font-style:normal;font-size:9px;letter-spacing:.1em;background:var(--beige);color:#5A4030;
+    padding:1px 5px;border-radius:5px;margin-left:5px;vertical-align:middle}
+  .fld-status input{background:#FFFBF6;border-color:var(--beige);cursor:pointer}
+  .fld-status dt{color:#7A5A42}
+  .pickwrap{display:block}
+  .picksel{width:100%;font:inherit;font-size:13px;color:var(--ink);background:#FFFBF6;
+    border:1px solid var(--beige);border-radius:8px;padding:8px 10px;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,#9C8B7E 50%),linear-gradient(135deg,#9C8B7E 50%,transparent 50%);
+    background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .picksel:focus{outline:2px solid var(--beige);outline-offset:1px}
+  .picksel optgroup{font-size:12px;color:#7A5A42;font-style:normal}
+  .picksel option{font-size:13px;color:var(--ink);padding:4px}
+  .pane-foot{position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:flex-end;
+    padding:12px 20px;background:var(--paper);border-top:1px solid var(--line)}
+  .scrim{position:fixed;inset:0;background:rgba(30,17,8,.36);opacity:0;pointer-events:none;
+    transition:opacity .2s;z-index:50}
+  .scrim.on{opacity:1;pointer-events:auto}
+
+  /* ============ dropzone ============ */
+  .drop{display:grid;place-items:center;height:100%;padding:32px;overflow:auto}
+  .dropbox{border:1.5px dashed var(--beige);background:var(--paper);border-radius:16px;
+    padding:46px 40px;text-align:center;max-width:560px}
+  .dropbox.over{border-color:var(--sienna);background:#fff}
+  .dropbox h2{margin:0 0 10px;font-family:Georgia,serif;font-weight:400;font-size:23px;color:var(--bronze)}
+  .dropbox p{margin:0 0 20px;color:var(--muted);line-height:1.65;font-size:13px}
+  .dropbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:16px;line-height:1.7}
+  .hint code{background:var(--cream);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);
+    padding:10px 18px;border-radius:999px;font-size:12.5px;z-index:99;opacity:0;transition:opacity .2s}
+  .toast.on{opacity:1}
+  input[type=file]{display:none}
+
+  @media (max-width:1000px){
+    .app,.app.nav-off{grid-template-columns:1fr}
+    .app.nav-off .sidebar{display:flex}
+    .sidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sidebar-w);z-index:80;
+      transform:translateX(-100%);transition:transform .18s ease}
+    .app.nav-open .sidebar{transform:none;box-shadow:26px 0 60px rgba(0,0,0,.45)}
+    #btnNav{display:inline-flex}
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ------------------------------------------------ sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/brand/vrs-mark-bronze.png" alt="">
+      <div><b>Outreach CRM</b><span>Valentina Rose Studio</span></div>
+      <button class="btn-collapse" id="btnCollapse" title="Hide this panel" aria-label="Hide the sheet panel">«</button>
+    </div>
+
+    <nav class="sidenav">
+      <h6>Sheets</h6>
+      <div id="sheetList"></div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="btn primary" id="btnAdd">Upload sheet</button>
+      <button class="btn" id="btnExportSheet">Download current tab (CSV)</button>
+    </div>
+  </aside>
+
+  <!-- ------------------------------------------------ main -->
+  <main>
+    <div class="topbar">
+      <button class="ghost" id="btnNav" title="Show the sheet panel" aria-label="Show the sheet panel">☰</button>
+      <div class="crumbs">
+        <div class="sw" id="sw">VR</div>
+        <div style="min-width:0">
+          <b id="sheetName">No sheet loaded</b>
+          <span id="sheetMeta"></span>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="search">
+        <span style="color:var(--muted)">⌕</span>
+        <input id="q" type="search" placeholder="Search this tab…">
+      </div>
+      <button class="ghost" id="btnClearFilters" hidden>Clear filters</button>
+    </div>
+
+    <div class="tabsbar">
+      <div class="tabs" id="tabs"></div>
+      <button class="tabmore" id="btnAllTabs" hidden>All tabs ▾</button>
+      <div class="tabmenu" id="tabMenu" hidden></div>
+    </div>
+    <div class="statstrip" id="stats" hidden></div>
+    <div class="filterbar" id="filters" hidden></div>
+
+    <div class="gridwrap" id="gridwrap">
+      <div class="drop" id="droparea">
+        <div class="dropbox" id="dropbox">
+          <h2>Drop a spreadsheet in</h2>
+          <p>Any workbook or sheet — Google Sheets export (.xlsx), CSV or TSV. Every tab is read and kept,
+             with its own columns and rows, whatever they are.</p>
+          <div class="row">
+            <button class="btn primary" id="btnPickXlsx">Choose .xlsx</button>
+            <button class="btn" id="btnPickCsv">Choose CSV / TSV</button>
+          </div>
+          <div class="hint">
+            Google Sheets: <code>File → Download → Microsoft Excel (.xlsx)</code> keeps all tabs.<br>
+            Uploads stay in this browser and are only removed when you delete them.
+          </div>
+        </div>
+      </div>
+      <table id="table" hidden>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+      <div class="empty" id="emptyState" hidden><div>
+        <h3>Nothing matches that</h3>
+        <p>Try a different search or clear the filters.</p>
+      </div></div>
+    </div>
+    <div class="statusbar">
+      <span id="statusLeft">—</span>
+      <span class="spacer"></span>
+      <span id="statusRight"></span>
+    </div>
+  </main>
+</div>
+
+<!-- ------------------------------------------------ detail pane -->
+<div class="scrim" id="scrim"></div>
+<aside class="pane" id="pane" aria-label="Record detail">
+  <div class="pane-head">
+    <button class="pane-close" id="paneClose" aria-label="Close">×</button>
+    <div class="eyebrow" id="paneEyebrow">Record</div>
+    <h3 id="paneTitle">—</h3>
+    <div class="sub" id="paneSub"></div>
+  </div>
+  <div class="pane-body" id="paneBody"></div>
+  <div class="pane-foot">
+    <button class="ghost" id="btnCopyRow">Copy row</button>
+    <button class="ghost" id="btnDeleteRow">Delete row</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileXlsx" accept=".xlsx,.xls">
+<input type="file" id="fileCsv" accept=".csv,.tsv,.txt" multiple>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+"use strict";
+
+/* =================================================================== storage */
+const DB_NAME = "vrs-crm";
+const STORE = "sheets";
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const d = req.result;
+      if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function tx(mode) { return db.transaction(STORE, mode).objectStore(STORE); }
+function allSheets() {
+  return new Promise((res, rej) => {
+    const r = tx("readonly").getAll();
+    r.onsuccess = () => res(r.result || []);
+    r.onerror = () => rej(r.error);
+  });
+}
+function putSheet(sheet) {
+  return new Promise((res, rej) => {
+    const r = tx("readwrite").put(sheet);
+    r.onsuccess = () => res(sheet);
+    r.onerror = () => rej(r.error);
+  });
+}
+function deleteSheet(id) {
+  return new Promise((res, rej) => {
+    const r = tx("readwrite").delete(id);
+    r.onsuccess = () => res();
+    r.onerror = () => rej(r.error);
+  });
+}
+
+/* =================================================================== helpers */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const clean = v => String(v ?? "").replace(/\u00a0/g, " ").trim();
+const looksLink = v => /^(https?:\/\/|www\.)/i.test(v) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const linkFor = v => /^https?:\/\//i.test(v) ? v
+  : /^www\./i.test(v) ? "https://" + v
+  : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "mailto:" + v : null;
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 1800);
+}
+
+/* status words -> pill colour, so any sheet gets sensible pills */
+function pillClass(value) {
+  const s = clean(value).toLowerCase();
+  if (!s) return null;
+  if (/qualified|approved|replied|won|paid|delivered|sent|done|complete/.test(s) && !/not |no /.test(s)) return "p-green";
+  if (/reject|declin|bounce|fail|blocked|cancel/.test(s)) return "p-red";
+  if (/review|pending|draft|awaiting|follow|due|partial|shortlist/.test(s)) return "p-amber";
+  if (/not sent|no response|not contacted|not started|new|none/.test(s)) return "p-grey";
+  if (/sent|contacted|in progress|active/.test(s)) return "p-blue";
+  return null;
+}
+
+/* a column is pill-worthy when its header mentions a state and values repeat */
+function isStatusColumn(name, rows, idx) {
+  if (!/status|state|stage|result|approval|response|sending|qualification/i.test(name)) return false;
+  const vals = rows.map(r => clean(r[idx])).filter(Boolean);
+  if (!vals.length) return false;
+  const uniq = new Set(vals).size;
+  return uniq <= Math.max(12, vals.length * 0.5);
+}
+
+/* pick the best header row, then read data under it */
+function tabFromRows(raw, fallbackName) {
+  const grid = raw.filter(r => Array.isArray(r) && r.some(c => clean(c) !== ""));
+  if (!grid.length) return null;
+
+  // score candidate header rows: prefer many short, distinct labels followed by
+  // rows of similar width; free-form dashboard tabs have long title cells instead
+  const limit = Math.min(grid.length, 15);
+  let headerIdx = 0, bestScore = -Infinity;
+  for (let i = 0; i < limit; i++) {
+    const cells = grid[i].map(clean);
+    const filled = cells.filter(c => c !== "").length;
+    if (filled < 2) continue;
+    const longest = Math.max(...cells.map(c => c.length));
+    const next = grid[i + 1] ? grid[i + 1].map(clean).filter(c => c !== "").length : 0;
+    const dupes = cells.filter(c => c !== "").length - new Set(cells.filter(Boolean)).size;
+    let score = filled * 2;
+    if (longest > 45) score -= 6;
+    if (longest > 90) score -= 10;
+    if (next >= filled - 2 && next > 0) score += 3;
+    if (dupes === 0) score += 1;
+    if (/^(name|brand|company|id|title|#)$/i.test(cells[0] || "")) score += 2;
+    if (score > bestScore) { bestScore = score; headerIdx = i; }
+  }
+
+  const headerRow = grid[headerIdx].map((c, i) => clean(c) || `Column ${i + 1}`);
+  const width = headerRow.length;
+  const rows = grid.slice(headerIdx + 1).map(r => {
+    const out = [];
+    for (let i = 0; i < width; i++) out.push(clean(r[i] ?? ""));
+    return out;
+  });
+  return { name: fallbackName, columns: headerRow, rows };
+}
+
+/* =================================================================== state */
+let state = {
+  sheets: [],
+  currentId: null,
+  tabIndex: 0,
+  q: "",
+  filters: {},     // columnIndex -> value
+  sort: null,      // { idx, dir }
+  selectedRow: null
+};
+
+const currentSheet = () => state.sheets.find(s => s.id === state.currentId) || null;
+const currentTab = () => {
+  const s = currentSheet();
+  return s ? s.tabs[state.tabIndex] || s.tabs[0] : null;
+};
+
+/* =================================================================== loading */
+/* two names are the same sheet when they only differ in punctuation, spaces or
+   case, so "Valentina_Rose_Brand_Prospects" and "Valentina Rose Brand Prospects"
+   refresh each other instead of piling up as duplicates */
+const sheetKey = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+async function ingestFiles(files) {
+  let added = 0, replaced = 0, touched = null;
+  for (const file of files) {
+    const lower = file.name.toLowerCase();
+    let sheet = null;
+
+    if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: "array", cellDates: false, raw: false });
+      const tabs = [];
+      wb.SheetNames.forEach(name => {
+        const raw = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: "" });
+        const tab = tabFromRows(raw, name);
+        if (tab && tab.rows.length) tabs.push(tab);
+      });
+      if (tabs.length) {
+        sheet = { id: uid(), name: file.name.replace(/\.(xlsx|xls)$/i, ""), createdAt: Date.now(), tabs };
+      }
+    } else {
+      const text = await file.text();
+      const delim = lower.endsWith(".tsv") ? "\t" : ",";
+      const raw = parseDelimited(text, delim);
+      const tab = tabFromRows(raw, file.name.replace(/\.(csv|tsv|txt)$/i, ""));
+      if (tab && tab.rows.length) {
+        sheet = { id: uid(), name: file.name.replace(/\.(csv|tsv|txt)$/i, ""), createdAt: Date.now(), tabs: [tab] };
+      }
+    }
+
+    if (!sheet) continue;
+    const prev = state.sheets.find(x => sheetKey(x.name) === sheetKey(sheet.name));
+    if (prev) {
+      sheet.id = prev.id;
+      sheet.createdAt = prev.createdAt;   // keep its place in the library
+      replaced++;
+    } else {
+      added++;
+    }
+    await putSheet(sheet);
+    touched = sheet.id;
+  }
+
+  if (!added && !replaced) { toast("Nothing readable in those files"); return; }
+  state.sheets = await allSheets();
+  state.sheets.sort((a, b) => b.createdAt - a.createdAt);
+  // land on the sheet that was just uploaded, added or refreshed
+  state.currentId = touched || state.sheets[0].id;
+  state.tabIndex = 0; state.q = ""; state.filters = {}; state.sort = null;
+  renderAll();
+  const bits = [];
+  if (added) bits.push(`${added} sheet${added === 1 ? "" : "s"} added`);
+  if (replaced) bits.push(`${replaced} sheet${replaced === 1 ? "" : "s"} updated`);
+  toast(bits.join(" · "));
+}
+
+function uid() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function parseDelimited(text, delim) {
+  const rows = []; let row = [], field = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else if (c !== "\r") field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+/* =================================================================== render */
+function renderAll() {
+  renderSidebar();
+  renderHeader();
+  renderTabs();
+  renderStats();
+  renderFilters();
+  renderTable();
+  // a sheet/tab switch must start at the top-left, otherwise a stale horizontal
+  // offset makes columns look like they are missing
+  const g = $("gridwrap");
+  if (g) { g.scrollLeft = 0; g.scrollTop = 0; }
+}
+
+/* the column that best describes state, and how many rows sit in each value */
+function statusSummary(tab) {
+  if (!tab) return null;
+  let best = null;
+  tab.columns.forEach((name, idx) => {
+    const vals = tab.rows.map(r => clean(r[idx])).filter(Boolean);
+    if (!vals.length || vals.length < 3) return;
+    const counts = new Map();
+    vals.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+    const uniq = counts.size;
+    const named = /status|state|stage|result|sending|sent|delivery|response|approval|qualification/i.test(name);
+    if (uniq > 14) return;
+    if (uniq === 1 && !named) return;        // one flat value only counts if the column says it is a status
+    // a column whose every value is unique (ids, urls, dates) describes no state
+    if (!named && (uniq === vals.length || /id$|^id\b|url|link|email|e-mail|date|phone|website|note|reason/i.test(name))) return;
+    // "Sent at", "Date contacted" and similar timestamps are not a state
+    const timeCol = /date|time|timestamp|deadline|\bat\b|\bon\b|when/i.test(name) && !/status|state|stage/i.test(name);
+    const dateish = vals.filter(v => /^\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{2,4}|\d{1,2}:\d{2})/i.test(v)).length;
+    if (timeCol || dateish > vals.length * 0.7) return;
+    let score = 0;
+    if (named) score += 10;
+    if (/^(status|state|stage|status\s*\(.*\))$/i.test(name.trim())) score += 8;
+    // the state that answers "has this brand been emailed / did they reply" outranks
+    // asset-prep states such as carousel or image production
+    if (/sending|sent|delivery|delivered/i.test(name)) score += 7;
+    if (/response|replied|contact|outreach|pipeline/i.test(name)) score += 5;
+    if (/approval|qualification|qualified/i.test(name)) score += 2;
+    if (/carousel|image|attachment|asset|production|draft|design|copy/i.test(name)) score -= 5;
+    score += Math.max(0, 8 - uniq) * 0.5;
+    score += (vals.length / tab.rows.length) * 3;
+    if (!best || score > best.score) {
+      best = { idx, name, score, values: [...counts.entries()].sort((a, b) => b[1] - a[1]) };
+    }
+  });
+  return best;
+}
+
+function renderStats() {
+  const t = currentTab();
+  const strip = $("stats");
+  if (!t) { strip.hidden = true; strip.innerHTML = ""; return; }
+
+  const st = statusSummary(t);
+  if (!st) { strip.hidden = true; strip.innerHTML = ""; return; }
+
+  // colours follow the meaning of each value
+  const colour = v => {
+    const c = pillClass(v);
+    return c === "p-green" ? "#3F6B45" : c === "p-red" ? "#8E2233" : c === "p-amber" ? "#B07A20"
+      : c === "p-blue" ? "#2F5B7A" : "#9C8B7E";
+  };
+
+  const total = st.values.reduce((n, [, c]) => n + c, 0);
+  const segs = st.values.map(([v, c]) =>
+    `<div class="seg" style="width:${(c / total) * 100}%;background:${colour(v)}" title="${esc(v)}: ${c}"></div>`).join("");
+
+  strip.hidden = false;
+  strip.innerHTML = `
+    <div class="colname"><span>Status</span><b>${esc(st.name)}</b></div>
+    ${st.values.map(([v, c]) => {
+      const on = state.filters[st.idx] === v;
+      return `<button class="statcard ${on ? "on" : ""}" data-stat="${st.idx}" data-val="${esc(v)}">
+        <b>${c}</b><span>${esc(v)}</span></button>`;
+    }).join("")}
+    <div class="statbar">
+      <div class="track">${segs}</div>
+      <span class="pct">${total} of ${t.rows.length} rows carry a status</span>
+    </div>`;
+}
+
+function renderSidebar() {
+  const list = $("sheetList");
+  if (!state.sheets.length) {
+    list.innerHTML = `<div style="padding:10px;color:#8B7466;font-size:12px;line-height:1.6">
+      No sheets yet.<br>Upload one to get started.</div>`;
+    return;
+  }
+  list.innerHTML = state.sheets.map(s => {
+    const rows = s.tabs.reduce((n, t) => n + t.rows.length, 0);
+    return `<div class="sheetitem ${s.id === state.currentId ? "active" : ""}" data-id="${s.id}">
+      <div class="ico">▤</div>
+      <div class="nm"><b title="${esc(s.name)}">${esc(s.name)}</b><span>${s.tabs.length} tab${s.tabs.length === 1 ? "" : "s"} · ${rows} rows</span></div>
+      <button class="del" data-del="${s.id}" title="Remove sheet">×</button>
+    </div>`;
+  }).join("");
+}
+
+function renderHeader() {
+  const s = currentSheet(), t = currentTab();
+  $("sheetName").textContent = s ? s.name : "No sheet loaded";
+  $("sheetMeta").textContent = s && t ? ` · ${t.name}` : "";
+  $("sw").textContent = s ? s.name.slice(0, 2).toUpperCase() : "VR";
+  $("droparea").style.display = s ? "none" : "grid";
+  $("table").hidden = !s;
+  $("btnExportSheet").disabled = !s;
+  $("btnClearFilters").hidden = !(state.q || Object.keys(state.filters).length);
+}
+
+/* tabs whose names differ only by a number are one family: "Batch 1 Outreach",
+   "Batch 2 Outreach" … collapse into a single "Batches" pill with a menu */
+function tabFamily(name) {
+  return name.toLowerCase().replace(/\d+/g, "#").replace(/[^a-z#]+/g, " ").trim();
+}
+
+function tabGroups(tabs) {
+  const map = new Map();
+  tabs.forEach((t, i) => {
+    const key = tabFamily(t.name);
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push({ t, i });
+  });
+  const out = [];
+  map.forEach((items, key) => {
+    if (items.length >= 3) out.push({ key, grouped: true, items });
+    else items.forEach(it => out.push({ key: "one:" + it.i, grouped: false, items: [it] }));
+  });
+  return out.sort((a, b) => a.items[0].i - b.items[0].i);
+}
+
+function groupLabel(items) {
+  const prefix = items[0].t.name.replace(/\d.*$/, "").replace(/[^\w\s&-]/g, "").trim();
+  if (!prefix) return "Grouped";
+  if (/[^aeiou]y$/i.test(prefix)) return prefix.slice(0, -1) + "ies";   // Batch → Batches, Entry → Entries
+  if (/(ch|sh|ss|s|x|z)$/i.test(prefix)) return prefix + "es";
+  return /s$/i.test(prefix) ? prefix : prefix + "s";
+}
+
+function renderTabs() {
+  const s = currentSheet();
+  const strip = $("tabs"), more = $("btnAllTabs");
+  if (!s) {
+    strip.innerHTML = ""; more.hidden = true; $("tabMenu").hidden = true;
+    return;
+  }
+  const groups = tabGroups(s.tabs);
+  more.hidden = true;
+
+  strip.innerHTML = groups.map(g => {
+    if (!g.grouped) {
+      const { t, i } = g.items[0];
+      return `<button class="tab ${i === state.tabIndex ? "on" : ""}" data-tab="${i}">${esc(t.name)}<em>${t.rows.length}</em></button>`;
+    }
+    const active = g.items.find(it => it.i === state.tabIndex);
+    const label = active ? active.t.name : groupLabel(g.items);
+    return `<button class="tab group ${active ? "on" : ""}" data-group="${esc(g.key)}"
+      title="${esc(g.items.map(it => it.t.name).join(", "))}">${esc(label)}<em>${g.items.length}</em> ▾</button>`;
+  }).join("");
+
+  const on = strip.querySelector(".tab.on");
+  if (on) {
+    strip.scrollLeft = 0;
+    if (on.offsetLeft + on.offsetWidth > strip.clientWidth) {
+      strip.scrollLeft = Math.max(0, on.offsetLeft - 24);
+    }
+  }
+  // fade the right edge and offer the searchable list only when tabs overflow
+  const overflow = strip.scrollWidth - strip.scrollLeft > strip.clientWidth + 2;
+  strip.classList.toggle("ovf", overflow);
+  more.hidden = !overflow;
+}
+
+/* the tab menu lists every tab, or only one family when opened from a group pill */
+function openTabMenu(key) {
+  const s = currentSheet();
+  if (!s) return;
+  const menu = $("tabMenu");
+  menu.dataset.group = key || "";
+  const groups = tabGroups(s.tabs).filter(g => !key || g.key === key);
+  const rows = groups.map(g => {
+    const head = g.grouped ? `<div class="grp">${esc(groupLabel(g.items))}</div>` : "";
+    const items = g.items.map(({ t, i }) =>
+      `<button data-tab="${i}" class="${i === state.tabIndex ? "on" : ""}"><span>${esc(t.name)}</span><em>${t.rows.length}</em></button>`
+    ).join("");
+    return `<div class="tabgrp">${head}${items}</div>`;
+  }).join("");
+  menu.innerHTML = `<input id="tabMenuQ" type="search" placeholder="${key ? "Find in this group…" : "Find a tab…"}" autocomplete="off">` + rows;
+  menu.hidden = false;
+  const q = $("tabMenuQ");
+  q.focus();
+  q.addEventListener("input", () => {
+    const needle = q.value.trim().toLowerCase();
+    [...menu.querySelectorAll(".tabgrp")].forEach(w => {
+      const btns = [...w.querySelectorAll("button[data-tab]")];
+      btns.forEach(b => { b.hidden = !!needle && !b.textContent.toLowerCase().includes(needle); });
+      w.hidden = btns.every(b => b.hidden);
+    });
+  });
+}
+
+function closeTabMenu() { const m = $("tabMenu"); if (m) m.hidden = true; }
+
+function filterableColumns(tab) {
+  // columns with a small set of repeated values become dropdown filters; the
+  // status column is always offered first so it is never pushed out of view
+  const st = statusSummary(tab);
+  const out = [];
+  tab.columns.forEach((name, idx) => {
+    const vals = tab.rows.map(r => clean(r[idx])).filter(Boolean);
+    if (!vals.length) return;
+    const uniq = [...new Set(vals)].sort();
+    const named = /status|state|stage|result|approval|response|sending|qualification|outcome/i.test(name);
+    const isStat = st && st.idx === idx;
+    const short = uniq.every(v => v.length <= 30);   // long prose is not a filter
+    const repeats = uniq.length < vals.length;       // a column of unique ids filters nothing
+    const dateish = uniq.filter(v => /^\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{2,4}|\d{1,2}:\d{2})/i.test(v)).length;
+    if (!short || !repeats || dateish > uniq.length * 0.7) return;
+    if (uniq.length >= 2 && uniq.length <= 8 && vals.length >= 3) {
+      out.push({ idx, name, values: uniq, rank: isStat ? 0 : named ? 1 : 2 });
+    } else if (isStat && uniq.length >= 1) {
+      out.push({ idx, name, values: uniq, rank: 0 });
+    }
+  });
+  out.sort((a, b) => a.rank - b.rank || a.values.length - b.values.length);
+  return out.slice(0, 4);
+}
+
+function renderFilters() {
+  const t = currentTab();
+  const bar = $("filters");
+  if (!t) { bar.hidden = true; return; }
+  const cols = filterableColumns(t);
+  if (!cols.length) { bar.hidden = true; bar.innerHTML = ""; return; }
+  bar.hidden = false;
+  bar.innerHTML = `<span class="lbl">Filter</span>` + cols.map(c => {
+    const active = state.filters[c.idx];
+    return `<select class="fselect" data-fidx="${c.idx}">
+        <option value="">${esc(c.name)}: all</option>
+        ${c.values.map(v => `<option value="${esc(v)}"${active === v ? " selected" : ""}>${esc(v)}</option>`).join("")}
+      </select>`;
+  }).join("");
+}
+
+function visibleRows() {
+  const t = currentTab();
+  if (!t) return [];
+  let rows = t.rows.map((r, i) => ({ cells: r, i }));
+
+  const q = state.q.toLowerCase();
+  if (q) rows = rows.filter(r => r.cells.join(" ").toLowerCase().includes(q));
+
+  Object.entries(state.filters).forEach(([idx, val]) => {
+    if (!val) return;
+    rows = rows.filter(r => clean(r.cells[Number(idx)]) === val);
+  });
+
+  if (state.sort) {
+    const { idx, dir } = state.sort;
+    rows = rows.slice().sort((a, b) => {
+      const A = clean(a.cells[idx]), B = clean(b.cells[idx]);
+      const na = parseFloat(A.replace(/[^0-9.\-]/g, "")), nb = parseFloat(B.replace(/[^0-9.\-]/g, ""));
+      const numeric = !isNaN(na) && !isNaN(nb);
+      if (numeric) return (na - nb) * dir;
+      return A.localeCompare(B) * dir;
+    });
+  }
+  return rows;
+}
+
+/* display order: identity column first, then the status column, then the rest as authored */
+function displayOrder(tab) {
+  const order = tab.columns.map((_, i) => i);
+  if (!tab.columns.length) return order;
+  const st = statusSummary(tab);
+  const first = 0;
+  const rest = order.filter(i => i !== first && (!st || i !== st.idx));
+  return st && st.idx !== first ? [first, st.idx, ...rest] : order;
+}
+
+function renderTable() {
+  const t = currentTab();
+  if (!t) {
+    $("body").innerHTML = ""; $("head").innerHTML = "";
+    $("emptyState").hidden = true;
+    $("statusLeft").textContent = "—";
+    $("statusRight").textContent = "";
+    return;
+  }
+
+  const order = displayOrder(t);
+  $("head").innerHTML = order.map(i => {
+    const arrow = state.sort && state.sort.idx === i ? (state.sort.dir === 1 ? "▲" : "▼") : "";
+    return `<th data-col="${i}">${esc(t.columns[i])}<span class="arrow">${arrow}</span></th>`;
+  }).join("");
+
+  const rows = visibleRows();
+  $("emptyState").hidden = rows.length > 0;
+
+  const filtered = state.q || Object.keys(state.filters).length;
+  $("statusLeft").textContent = filtered
+    ? `${rows.length} of ${t.rows.length} rows match`
+    : `${t.rows.length} rows`;
+  $("statusRight").textContent = `${t.columns.length} columns · click any row for details`;
+
+  // status columns for pill rendering
+  const statusCols = new Set(t.columns.map((c, i) => isStatusColumn(c, t.rows, i) ? i : -1).filter(i => i >= 0));
+
+  $("body").innerHTML = rows.map(r => {
+    const tds = order.map((ci, pos) => {
+      const val = clean(r.cells[ci]);
+      const priCls = pos === 0 ? "pri" : "";
+      if (!val) return `<td class="${priCls}">—</td>`;
+      if (statusCols.has(ci)) {
+        const cls = pillClass(val);
+        if (cls) return `<td><span class="pill ${cls}">${esc(val)}</span></td>`;
+      }
+      const href = looksLink(val) ? linkFor(val) : null;
+      const inner = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(val)}</a>` : esc(val);
+      return `<td class="${priCls}" title="${esc(val)}">${inner}</td>`;
+    }).join("");
+    return `<tr data-row="${r.i}" class="${state.selectedRow === r.i ? "sel" : ""}">${tds}</tr>`;
+  }).join("");
+}
+
+/* =================================================================== detail */
+/* distinct values of a column, used to offer pickable options in the detail pane.
+   for a real state column the standard outreach states are appended, so a sheet
+   that only ever showed "QUALIFIED" can still be moved to REPLIED or BOUNCED. */
+/* the standard states offered in a status picker, grouped by what they describe.
+   a sheet's own values are shown first, these fill in everything it never used. */
+const STATE_GROUPS = [
+  { label: "Outreach", values: ["Not contacted", "Queued", "Draft ready", "Sent", "Delivered",
+    "Opened", "Replied", "Interested", "Follow-up 1", "Follow-up 2", "Negotiating", "Won",
+    "Booked", "Declined", "Rejected", "Bounced", "No response", "Archived"] },
+  { label: "Approval", values: ["Not required", "Awaiting review", "Changes requested",
+    "Approved", "Approved with edits"] },
+  { label: "Production", values: ["Not started", "In progress", "Ready", "Scheduled",
+    "On hold", "Done"] }
+];
+
+function columnOptions(tab, idx, isState) {
+  const set = new Set();
+  tab.rows.forEach(r => { const v = clean(r[idx]); if (v) set.add(v); });
+  const own = [...set].sort((a, b) => a.localeCompare(b)).slice(0, 60);
+  return { own, groups: isState ? STATE_GROUPS : [] };
+}
+
+/* a status field is a real select, so every option is visible at once.
+   free text is still allowed through the custom entry at the bottom of the list */
+function statusPicker(i, val, own, groups) {
+  const has = v => own.some(o => o.toLowerCase() === v.toLowerCase());
+  const ownOpts = own.map(o => `<option value="${esc(o)}"${o === val ? " selected" : ""}>${esc(o)}</option>`).join("");
+  const extra = val && !own.includes(val) ? `<option value="${esc(val)}" selected>${esc(val)}</option>` : "";
+  const blank = val ? "" : `<option value="" selected>— pick a status —</option>`;
+  const grouped = groups.map(g => {
+    const vals = g.values.filter(v => !has(v));
+    return vals.length
+      ? `<optgroup label="${g.label}">${vals.map(v => `<option value="${esc(v)}"${v === val ? " selected" : ""}>${esc(v)}</option>`).join("")}</optgroup>`
+      : "";
+  }).join("");
+  return `<div class="pickwrap">
+      <select class="picksel" data-field="${i}">${blank}${extra}
+        ${own.length ? `<optgroup label="In this sheet">${ownOpts}</optgroup>` : ""}
+        ${grouped}
+        <option value="__custom__">＋ Type a custom value…</option>
+      </select>
+      <input type="text" class="pickcustom" data-field="${i}" hidden placeholder="Type a value, then press Enter">
+    </div>`;
+}
+
+function openPane(rowIndex) {
+  const t = currentTab(), s = currentSheet();
+  if (!t) return;
+  const cells = t.rows[rowIndex];
+  state.selectedRow = rowIndex;
+
+  const titleCol = t.columns.findIndex(c => /name|brand|company|title/i.test(c));
+  const title = clean(cells[titleCol >= 0 ? titleCol : 0]) || "Record";
+  $("paneEyebrow").textContent = `${s.name} · ${t.name}`;
+  $("paneTitle").textContent = title;
+  $("paneSub").textContent = `Row ${rowIndex + 2} of ${t.rows.length + 1} · ${t.columns.length} columns`;
+
+  const statCol = (statusSummary(t) || {}).idx;
+  const isStateCol = (col, i) => i === statCol ||
+    /status|state|stage|result|outcome|approval|response|sending|qualification/i.test(col);
+  // the pane leads with identity, then every state column, so the pickers that
+  // answer "has this brand been emailed / did they reply" are never below the fold
+  const nameIdx = titleCol >= 0 ? titleCol : 0;
+  const paneOrder = [...new Set([
+    0, nameIdx, statCol,
+    ...t.columns.map((c, i) => i).filter(i => isStateCol(t.columns[i], i)),
+    ...t.columns.map((c, i) => i)
+  ])].filter(i => Number.isInteger(i) && i >= 0);
+
+  $("paneBody").innerHTML = paneOrder.map(i => {
+    const col = t.columns[i];
+    const val = clean(cells[i]);
+    const long = val.length > 70 || val.includes("\n");
+    const href = looksLink(val) ? linkFor(val) : null;
+    const pickable = isStateCol(col, i) && !long;
+    let control;
+    if (pickable) {
+      const { own, groups } = columnOptions(t, i, true);
+      control = statusPicker(i, val, own, groups);
+    } else if (long) {
+      control = `<textarea rows="${Math.min(8, Math.max(3, Math.ceil(val.length / 60)))}" data-field="${i}">${esc(val)}</textarea>`;
+    } else {
+      control = `<input type="text" data-field="${i}" value="${esc(val)}">`;
+    }
+    const shown = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(val)}</a>` : esc(val);
+    return `<dl class="fld ${pickable ? "fld-status" : ""}"><dt>${esc(col)}${pickable ? ' <em class="pick">pick</em>' : ""}</dt><dd>${control}
+      ${href ? `<div style="margin-top:5px;font-size:11.5px">${shown}</div>` : ""}</dd></dl>`;
+  }).join("");
+
+  $("pane").classList.add("on");
+  $("scrim").classList.add("on");
+  renderTable();
+}
+
+function closePane() {
+  $("pane").classList.remove("on");
+  $("scrim").classList.remove("on");
+  state.selectedRow = null;
+  renderTable();
+}
+
+async function saveField(colIdx, value) {
+  const s = currentSheet(), t = currentTab();
+  if (!s || !t || state.selectedRow === null) return;
+  t.rows[state.selectedRow][colIdx] = value;
+  await putSheet(s);
+  state.sheets = state.sheets.map(x => x.id === s.id ? s : x);
+  renderStats();
+  renderTable();
+  renderFilters();
+}
+
+async function deleteRow() {
+  const s = currentSheet(), t = currentTab();
+  if (!s || !t || state.selectedRow === null) return;
+  if (!confirm("Delete this row from the sheet stored in this browser?")) return;
+  t.rows.splice(state.selectedRow, 1);
+  await putSheet(s);
+  closePane();
+  renderAll();
+  toast("Row deleted");
+}
+
+/* =================================================================== export */
+function currentTabToCSV() {
+  const t = currentTab();
+  if (!t) return;
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [t.columns.map(q).join(",")]
+    .concat(t.rows.map(r => r.map(q).join(","))).join("\r\n");
+  download(`${currentSheet().name} — ${t.name}.csv`, "\uFEFF" + csv);
+}
+
+function download(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename.replace(/[/\\:]/g, "-"); a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =================================================================== events */
+/* ---- the sheet panel can be closed so the grid gets the full width ---- */
+const NAV_KEY = "vrs-crm-nav";
+const narrow = () => window.matchMedia("(max-width:1000px)").matches;
+
+function setNavOff(off) {
+  $("app").classList.toggle("nav-off", off);
+  $("app").classList.remove("nav-open");
+  try { localStorage.setItem(NAV_KEY, off ? "off" : "on"); } catch {}
+}
+
+$("btnCollapse").addEventListener("click", () => setNavOff(true));
+$("btnNav").addEventListener("click", () => {
+  if (narrow()) { $("app").classList.toggle("nav-open"); return; }
+  setNavOff(!$("app").classList.contains("nav-off"));
+});
+try { if (localStorage.getItem(NAV_KEY) === "off") setNavOff(true); } catch {}
+
+$("btnPickXlsx").addEventListener("click", () => $("fileXlsx").click());
+$("btnPickCsv").addEventListener("click", () => $("fileCsv").click());
+$("btnAdd").addEventListener("click", () => $("fileXlsx").click());
+$("fileXlsx").addEventListener("change", e => { ingestFiles([...e.target.files]); e.target.value = ""; });
+$("fileCsv").addEventListener("change", e => { ingestFiles([...e.target.files]); e.target.value = ""; });
+
+const dropbox = $("dropbox");
+["dragenter", "dragover"].forEach(ev => document.body.addEventListener(ev, e => {
+  e.preventDefault(); dropbox && dropbox.classList.add("over");
+}));
+["dragleave", "drop"].forEach(ev => document.body.addEventListener(ev, e => {
+  e.preventDefault(); dropbox && dropbox.classList.remove("over");
+}));
+document.body.addEventListener("drop", e => {
+  if (e.dataTransfer && e.dataTransfer.files.length) ingestFiles([...e.dataTransfer.files]);
+});
+
+$("sheetList").addEventListener("click", async e => {
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    const id = del.dataset.del;
+    const sheet = state.sheets.find(s => s.id === id);
+    if (!confirm(`Remove "${sheet.name}" from this browser? The original file is untouched.`)) return;
+    await deleteSheet(id);
+    state.sheets = state.sheets.filter(s => s.id !== id);
+    if (state.currentId === id) {
+      state.currentId = state.sheets.length ? state.sheets[0].id : null;
+      state.tabIndex = 0;
+    }
+    renderAll();
+    toast("Sheet removed");
+    return;
+  }
+  const item = e.target.closest("[data-id]");
+  if (item) {
+    state.currentId = item.dataset.id;
+    state.tabIndex = 0; state.q = ""; state.filters = {}; state.sort = null;
+    $("q").value = "";
+    renderAll();
+    if (narrow()) $("app").classList.remove("nav-open");
+  }
+});
+
+function selectTab(i) {
+  state.tabIndex = Number(i);
+  state.q = ""; state.filters = {}; state.sort = null;
+  $("q").value = "";
+  closeTabMenu();
+  renderAll();
+}
+
+$("tabs").addEventListener("click", e => {
+  const group = e.target.closest("[data-group]");
+  if (group) {
+    const menu = $("tabMenu");
+    const same = !menu.hidden && menu.dataset.group === group.dataset.group;
+    if (same) { closeTabMenu(); return; }
+    openTabMenu(group.dataset.group);
+    return;
+  }
+  const b = e.target.closest("[data-tab]");
+  if (b) selectTab(b.dataset.tab);
+});
+
+$("btnAllTabs").addEventListener("click", e => {
+  e.stopPropagation();
+  const menu = $("tabMenu");
+  if (!menu.hidden && !menu.dataset.group) { closeTabMenu(); return; }
+  openTabMenu("");
+});
+
+$("tabMenu").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (b) selectTab(b.dataset.tab);
+});
+
+document.addEventListener("click", e => {
+  const menu = $("tabMenu");
+  if (!menu || menu.hidden) return;
+  if (menu.contains(e.target) || e.target.closest("[data-group], #btnAllTabs")) return;
+  closeTabMenu();
+});
+
+$("q").addEventListener("input", e => { state.q = e.target.value; renderHeader(); renderTable(); });
+$("filters").addEventListener("change", e => {
+  const sel = e.target.closest("[data-fidx]");
+  if (!sel) return;
+  const idx = sel.dataset.fidx;
+  if (sel.value) state.filters[idx] = sel.value;
+  else delete state.filters[idx];
+  renderHeader(); renderStats(); renderTable();
+});
+
+/* status cards filter by that value; click again to clear */
+$("stats").addEventListener("click", e => {
+  const card = e.target.closest("[data-stat]");
+  if (!card) return;
+  const idx = card.dataset.stat, val = card.dataset.val;
+  if (state.filters[idx] === val) delete state.filters[idx];
+  else state.filters[idx] = val;
+  renderHeader(); renderStats(); renderFilters(); renderTable();
+});
+$("btnClearFilters").addEventListener("click", () => {
+  state.q = ""; state.filters = {}; $("q").value = ""; renderAll();
+});
+$("head").addEventListener("click", e => {
+  const th = e.target.closest("[data-col]");
+  if (!th) return;
+  const idx = Number(th.dataset.col);
+  state.sort = state.sort && state.sort.idx === idx
+    ? { idx, dir: state.sort.dir * -1 }
+    : { idx, dir: 1 };
+  renderTable();
+});
+
+$("body").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("[data-row]");
+  if (tr) openPane(Number(tr.dataset.row));
+});
+
+$("paneBody").addEventListener("change", e => {
+  const el = e.target.closest("[data-field]");
+  if (!el) return;
+  const i = Number(el.dataset.field);
+
+  // status select: the last entry swaps in a free-text box
+  if (el.classList.contains("picksel")) {
+    if (el.value === "__custom__") {
+      const inp = el.parentElement.querySelector(".pickcustom");
+      inp.hidden = false; inp.value = ""; inp.focus();
+      el.hidden = true;
+      return;
+    }
+    saveField(i, el.value);
+    return;
+  }
+  if (el.classList.contains("pickcustom")) {
+    const v = el.value.trim();
+    if (v) saveField(i, v);
+    return;
+  }
+  saveField(i, el.value);
+});
+$("paneClose").addEventListener("click", closePane);
+$("scrim").addEventListener("click", closePane);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closePane(); closeTabMenu(); } });
+
+$("btnDeleteRow").addEventListener("click", deleteRow);
+$("btnCopyRow").addEventListener("click", async () => {
+  const t = currentTab();
+  if (!t || state.selectedRow === null) return;
+  const tsv = t.rows[state.selectedRow].join("\t");
+  try { await navigator.clipboard.writeText(tsv); toast("Row copied"); }
+  catch { window.prompt("Copy this row:", tsv); }
+});
+$("btnExportSheet").addEventListener("click", currentTabToCSV);
+
+/* =================================================================== boot */
+/* sheets live in this browser only, so a new profile would open empty. When
+   there is nothing stored yet, pull the shared library from crm-seed.json so
+   every browser and device starts with the same sheets. Never overwrites. */
+const SEED_VERSION_KEY = "vrs-seed-version";
+
+async function seedFromServer(force) {
+  try {
+    // the page is served at /crm.html locally but at /crm on the deployed site,
+    // so probe the likely locations of the seed file instead of guessing one
+    const candidates = ["crm-seed.json", "crm/crm-seed.json", "/crm/crm-seed.json", "/crm-seed.json"];
+    let parsed = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const p = await res.json();
+        const sheets = Array.isArray(p) ? p : (p && Array.isArray(p.sheets) ? p.sheets : null);
+        if (sheets && sheets.length) { parsed = { sheets, version: Array.isArray(p) ? null : (p.version || null) }; break; }
+      } catch (e) { /* try the next candidate */ }
+    }
+    if (!parsed) return 0;
+
+    // a newer seed replaces the sheets of the same name; older behaviour only
+    // ever filled gaps, which left stale copies on machines that already had data
+    let stored = null;
+    try { stored = localStorage.getItem(SEED_VERSION_KEY); } catch (e) {}
+    const incoming = parsed.version;
+    const replace = force || (incoming && incoming !== stored);
+
+    const existing = await allSheets();
+    const byKey = new Map(existing.map(s => [sheetKey(s.name), s]));
+    let changed = 0;
+    for (const s of parsed.sheets) {
+      if (!s || !Array.isArray(s.tabs) || !s.tabs.length) continue;
+      const found = byKey.get(sheetKey(s.name));
+      if (found && !replace) continue;
+      await putSheet({
+        id: found ? found.id : (s.id || uid()),
+        name: s.name,
+        createdAt: found ? found.createdAt : (s.createdAt || Date.now()),
+        tabs: s.tabs
+      });
+      changed++;
+    }
+    if (incoming) { try { localStorage.setItem(SEED_VERSION_KEY, incoming); } catch (e) {} }
+    return changed;
+  } catch (e) { return 0; }
+}
+
+(async function boot() {
+  try { db = await openDB(); } catch (e) { console.error(e); }
+  if (db) {
+    state.sheets = (await allSheets()).sort((a, b) => b.createdAt - a.createdAt);
+    const synced = await seedFromServer(!state.sheets.length ? true : false);
+    if (synced) state.sheets = (await allSheets()).sort((a, b) => b.createdAt - a.createdAt);
+    if (state.sheets.length) state.currentId = state.sheets[0].id;
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

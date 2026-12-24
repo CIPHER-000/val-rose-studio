@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/lib/gallery";
 
 const LINKS = [
   { href: "#work", label: "Work" },
+  { href: "#concepts", label: "Concepts" },
   { href: "#about", label: "About" },
   { href: "#categories", label: "Content" },
   { href: "#social", label: "Social" },
@@ -37,8 +39,16 @@ export default function Nav() {
           scrolled ? "bg-paper/85 backdrop-blur-md border-b border-line" : "bg-transparent"
         }`}
       >
-        <nav className="mx-auto flex max-w-editorial items-center justify-between px-6 py-5 md:px-10">
-          <a href="#top" className="group flex items-baseline gap-2" aria-label="Val Rose Studio — home">
+        <nav className="mx-auto flex max-w-editorial items-center justify-between px-6 py-4 md:px-10">
+          <a href="#top" className="group flex items-center gap-3" aria-label="Val Rose Studio — home">
+            <Image
+              src="/brand/vrs-mark-bronze.png"
+              alt=""
+              width={317}
+              height={160}
+              priority
+              className="h-6 w-auto transition-opacity duration-500 group-hover:opacity-80 md:h-7"
+            />
             <span className="font-display text-lg tracking-tight">Val Rose Studio</span>
             <span className="hidden text-[10px] uppercase tracking-widest text-muted sm:inline">
               {profile.handle}
@@ -87,7 +97,16 @@ export default function Nav() {
       >
         <div className="flex h-full flex-col px-6 py-5">
           <div className="flex items-center justify-between">
-            <span className="font-display text-lg">Val Rose Studio</span>
+            <span className="flex items-center gap-2.5">
+              <Image
+                src="/brand/vrs-mark-bronze.png"
+                alt=""
+                width={317}
+                height={160}
+                className="h-6 w-auto"
+              />
+              <span className="font-display text-lg">Val Rose Studio</span>
+            </span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
               <X className="h-6 w-6" strokeWidth={1.25} />
             </button>

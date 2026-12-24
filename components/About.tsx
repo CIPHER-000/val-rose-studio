@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import SmoothImage from "./SmoothImage";
 
 export default function About() {
   return (
@@ -11,6 +12,17 @@ export default function About() {
               <h2 className="display-tight mt-5 font-display text-4xl md:text-5xl">
                 A little about me
               </h2>
+
+              <div className="mt-10 overflow-hidden rounded-sm bg-panel">
+                <SmoothImage
+                  src="/assets/about/about-me-900.webp"
+                  srcSet="/assets/about/about-me-480.webp 480w, /assets/about/about-me-700.webp 700w, /assets/about/about-me-900.webp 900w"
+                  sizes="(min-width: 768px) 26vw, 88vw"
+                  alt="Valentina Rose, photographed in warm studio light"
+                  className="w-full object-cover"
+                  style={{ aspectRatio: "3 / 4" }}
+                />
+              </div>
             </Reveal>
           </div>
 

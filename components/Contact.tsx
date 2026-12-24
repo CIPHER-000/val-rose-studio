@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/gallery";
 import Reveal from "./Reveal";
@@ -75,12 +76,21 @@ export default function Contact() {
       </div>
 
       <footer className="border-t border-paper/10">
-        <div className="mx-auto flex max-w-editorial flex-col items-start justify-between gap-4 px-6 py-8 text-[11px] uppercase tracking-widest text-paper/40 md:flex-row md:items-center md:px-10">
-          <span>© {new Date().getFullYear()} Val Rose Studio</span>
-          <span>Fashion · Beauty · Visual storytelling</span>
-          <a href="#top" className="transition-colors hover:text-paper">
-            Back to top
-          </a>
+        <div className="mx-auto max-w-editorial px-6 pb-9 pt-14 md:px-10">
+          <Image
+            src="/brand/logo_cream.png"
+            alt="Valentina Rose Studio"
+            width={560}
+            height={291}
+            className="h-16 w-auto md:h-20"
+          />
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 text-[11px] uppercase tracking-widest text-paper/40 md:flex-row md:items-center">
+            <span>© {new Date().getFullYear()} Val Rose Studio</span>
+            <span>Fashion · Beauty · Visual storytelling</span>
+            <a href="#top" className="transition-colors hover:text-paper">
+              Back to top
+            </a>
+          </div>
         </div>
       </footer>
     </section>

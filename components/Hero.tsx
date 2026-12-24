@@ -5,17 +5,26 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/gallery";
 import SmoothImage from "./SmoothImage";
 
-const STATS = [
-  { label: "Followers", value: profile.followers },
-  { label: "Likes", value: profile.likes },
+const statItems = (followers: string, likes: string) => [
+  { label: "Followers", value: followers },
+  { label: "Likes", value: likes },
   { label: "Platform", value: "TikTok" },
 ];
 
-export default function Hero() {
+type HeroProps = {
+  stats?: { followers: string; likes: string; source?: string; fetchedAt?: string };
+};
+
+export default function Hero({ stats }: HeroProps) {
   const reduce = useReducedMotion();
+  const STATS = statItems(stats?.followers ?? profile.followers, stats?.likes ?? profile.likes);
+  // Exposed for diagnostics: tells us whether these numbers came live from TikTok.
+  const statsMeta = stats
+    ? `${stats.source === "tiktok" ? "live" : "fallback"}-${stats.fetchedAt}`
+    : "static";
 
   return (
-    <section id="top" className="wash-rose grain relative overflow-hidden bg-paper">
+    <section id="top" data-stats={statsMeta} className="wash-rose grain relative overflow-hidden bg-paper">
       <div className="mx-auto grid max-w-editorial grid-cols-1 items-center gap-10 px-6 pb-14 pt-28 md:grid-cols-12 md:gap-10 md:px-10 md:pb-20 md:pt-32">
         {/* Copy */}
         <div className="md:col-span-5 md:pr-6">

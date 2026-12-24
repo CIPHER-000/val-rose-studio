@@ -1,0 +1,2732 @@
+[
+  {
+    "stem": "burgundy-looks-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.7,
+        "avif_kb": 21.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 60.6,
+        "avif_kb": 46.0
+      },
+      {
+        "w": 1024,
+        "webp_kb": 90.5,
+        "avif_kb": 72.7
+      }
+    ],
+    "source": "raw-assets\\fashion\\burgundy-looks-01.jpg"
+  },
+  {
+    "stem": "burgundy-looks-02",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 28.7,
+        "avif_kb": 21.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 62.5,
+        "avif_kb": 45.8
+      },
+      {
+        "w": 1024,
+        "webp_kb": 97.9,
+        "avif_kb": 74.9
+      }
+    ],
+    "source": "raw-assets\\fashion\\burgundy-looks-02.jpg"
+  },
+  {
+    "stem": "burgundy-looks-03",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.7,
+        "avif_kb": 15.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 40.8,
+        "avif_kb": 32.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 60.0,
+        "avif_kb": 50.8
+      }
+    ],
+    "source": "raw-assets\\fashion\\burgundy-looks-03.jpg"
+  },
+  {
+    "stem": "burgundy-looks-04",
+    "native": 1536,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1536
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 14.8,
+        "avif_kb": 10.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 29.8,
+        "avif_kb": 21.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 37.6,
+        "avif_kb": 28.0
+      },
+      {
+        "w": 1200,
+        "webp_kb": 59.0,
+        "avif_kb": 44.0
+      },
+      {
+        "w": 1536,
+        "webp_kb": 86.4,
+        "avif_kb": 68.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\burgundy-looks-04.jpg"
+  },
+  {
+    "stem": "burgundy-looks-05",
+    "native": 1536,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1536
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 15.5,
+        "avif_kb": 11.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 35.7,
+        "avif_kb": 26.9
+      },
+      {
+        "w": 900,
+        "webp_kb": 46.3,
+        "avif_kb": 35.9
+      },
+      {
+        "w": 1200,
+        "webp_kb": 75.1,
+        "avif_kb": 58.7
+      },
+      {
+        "w": 1536,
+        "webp_kb": 110.0,
+        "avif_kb": 88.7
+      }
+    ],
+    "source": "raw-assets\\fashion\\burgundy-looks-05.jpg"
+  },
+  {
+    "stem": "city-coffee-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 47.0,
+        "avif_kb": 31.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 91.2,
+        "avif_kb": 62.7
+      },
+      {
+        "w": 1024,
+        "webp_kb": 132.7,
+        "avif_kb": 99.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\city-coffee-01.jpg"
+  },
+  {
+    "stem": "halloween-looks-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 37.1,
+        "avif_kb": 28.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 70.4,
+        "avif_kb": 57.1
+      },
+      {
+        "w": 1024,
+        "webp_kb": 102.1,
+        "avif_kb": 88.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-looks-01.jpg"
+  },
+  {
+    "stem": "halloween-looks-02",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 39.7,
+        "avif_kb": 28.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 73.7,
+        "avif_kb": 57.6
+      },
+      {
+        "w": 1024,
+        "webp_kb": 106.4,
+        "avif_kb": 89.8
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-looks-02.jpg"
+  },
+  {
+    "stem": "halloween-looks-03",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.3,
+        "avif_kb": 22.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 56.0,
+        "avif_kb": 44.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 79.6,
+        "avif_kb": 68.2
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-looks-03.jpg"
+  },
+  {
+    "stem": "halloween-looks-04",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 46.9,
+        "avif_kb": 31.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 102.1,
+        "avif_kb": 70.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 148.9,
+        "avif_kb": 111.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-looks-04.jpg"
+  },
+  {
+    "stem": "halloween-looks-05",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.4,
+        "avif_kb": 16.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 37.8,
+        "avif_kb": 32.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 53.3,
+        "avif_kb": 50.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-looks-05.jpg"
+  },
+  {
+    "stem": "halloween-peek-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.4,
+        "avif_kb": 16.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 37.8,
+        "avif_kb": 32.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 53.3,
+        "avif_kb": 50.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-peek-01.jpg"
+  },
+  {
+    "stem": "halloween-romance-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 46.9,
+        "avif_kb": 31.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 102.1,
+        "avif_kb": 70.4
+      },
+      {
+        "w": 1024,
+        "webp_kb": 148.9,
+        "avif_kb": 111.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\halloween-romance-01.jpg"
+  },
+  {
+    "stem": "lukacev-couture-01",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 41.6,
+        "avif_kb": 28.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 83.3,
+        "avif_kb": 60.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 100.3,
+        "avif_kb": 74.8
+      },
+      {
+        "w": 1200,
+        "webp_kb": 142.4,
+        "avif_kb": 111.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 196.9,
+        "avif_kb": 162.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-01.jpg"
+  },
+  {
+    "stem": "lukacev-couture-02",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 15.4,
+        "avif_kb": 11.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 28.8,
+        "avif_kb": 22.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 36.0,
+        "avif_kb": 28.2
+      },
+      {
+        "w": 1200,
+        "webp_kb": 51.5,
+        "avif_kb": 42.2
+      },
+      {
+        "w": 1600,
+        "webp_kb": 74.4,
+        "avif_kb": 62.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-02.jpg"
+  },
+  {
+    "stem": "lukacev-couture-03",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.5,
+        "avif_kb": 14.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 38.1,
+        "avif_kb": 27.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 46.6,
+        "avif_kb": 34.8
+      },
+      {
+        "w": 1200,
+        "webp_kb": 66.2,
+        "avif_kb": 51.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 94.5,
+        "avif_kb": 76.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-03.jpg"
+  },
+  {
+    "stem": "lukacev-couture-04",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 18.8,
+        "avif_kb": 13.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 38.8,
+        "avif_kb": 29.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 47.7,
+        "avif_kb": 37.5
+      },
+      {
+        "w": 1200,
+        "webp_kb": 68.5,
+        "avif_kb": 56.2
+      },
+      {
+        "w": 1600,
+        "webp_kb": 98.3,
+        "avif_kb": 83.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-04.jpg"
+  },
+  {
+    "stem": "lukacev-couture-05",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.2,
+        "avif_kb": 14.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 41.4,
+        "avif_kb": 30.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 50.9,
+        "avif_kb": 39.7
+      },
+      {
+        "w": 1200,
+        "webp_kb": 72.8,
+        "avif_kb": 59.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 104.0,
+        "avif_kb": 87.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-05.jpg"
+  },
+  {
+    "stem": "lukacev-couture-06",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 23.4,
+        "avif_kb": 18.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 48.8,
+        "avif_kb": 39.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 60.5,
+        "avif_kb": 49.2
+      },
+      {
+        "w": 1200,
+        "webp_kb": 86.2,
+        "avif_kb": 73.3
+      },
+      {
+        "w": 1600,
+        "webp_kb": 122.1,
+        "avif_kb": 106.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-06.jpg"
+  },
+  {
+    "stem": "lukacev-couture-07",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 28.9,
+        "avif_kb": 21.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 59.5,
+        "avif_kb": 45.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 74.1,
+        "avif_kb": 58.0
+      },
+      {
+        "w": 1200,
+        "webp_kb": 103.5,
+        "avif_kb": 86.2
+      },
+      {
+        "w": 1600,
+        "webp_kb": 146.7,
+        "avif_kb": 127.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-07.jpg"
+  },
+  {
+    "stem": "lukacev-couture-08",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 14.5,
+        "avif_kb": 11.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 27.3,
+        "avif_kb": 22.2
+      },
+      {
+        "w": 900,
+        "webp_kb": 33.7,
+        "avif_kb": 27.8
+      },
+      {
+        "w": 1200,
+        "webp_kb": 48.8,
+        "avif_kb": 41.4
+      },
+      {
+        "w": 1600,
+        "webp_kb": 71.2,
+        "avif_kb": 62.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\lukacev-couture-08.jpg"
+  },
+  {
+    "stem": "navy-burgundy-01",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 12.4,
+        "avif_kb": 10.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 23.3,
+        "avif_kb": 19.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 29.2,
+        "avif_kb": 24.8
+      },
+      {
+        "w": 1200,
+        "webp_kb": 42.7,
+        "avif_kb": 37.4
+      },
+      {
+        "w": 1600,
+        "webp_kb": 64.3,
+        "avif_kb": 55.5
+      }
+    ],
+    "source": "raw-assets\\fashion\\navy-burgundy-01.jpg"
+  },
+  {
+    "stem": "ootd-styling-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 7.7,
+        "avif_kb": 5.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 14.7,
+        "avif_kb": 11.3
+      },
+      {
+        "w": 1024,
+        "webp_kb": 19.5,
+        "avif_kb": 17.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\ootd-styling-01.jpg"
+  },
+  {
+    "stem": "paris-fashion-week-01",
+    "native": 1220,
+    "widths": [
+      480,
+      768,
+      900,
+      1220
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 47.5,
+        "avif_kb": 32.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 85.6,
+        "avif_kb": 63.4
+      },
+      {
+        "w": 900,
+        "webp_kb": 103.9,
+        "avif_kb": 77.8
+      },
+      {
+        "w": 1220,
+        "webp_kb": 146.4,
+        "avif_kb": 117.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\paris-fashion-week-01.jpg"
+  },
+  {
+    "stem": "parisian-summer-01",
+    "native": 944,
+    "widths": [
+      480,
+      768,
+      944
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 62.3,
+        "avif_kb": 40.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 109.8,
+        "avif_kb": 77.8
+      },
+      {
+        "w": 944,
+        "webp_kb": 135.9,
+        "avif_kb": 106.5
+      }
+    ],
+    "source": "raw-assets\\fashion\\parisian-summer-01.jpg"
+  },
+  {
+    "stem": "runway-collection-01",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 18.7,
+        "avif_kb": 14.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 33.0,
+        "avif_kb": 27.3
+      },
+      {
+        "w": 900,
+        "webp_kb": 40.5,
+        "avif_kb": 34.1
+      },
+      {
+        "w": 1200,
+        "webp_kb": 58.7,
+        "avif_kb": 50.5
+      },
+      {
+        "w": 1600,
+        "webp_kb": 85.7,
+        "avif_kb": 74.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\runway-collection-01.jpg"
+  },
+  {
+    "stem": "runway-collection-02",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 13.9,
+        "avif_kb": 11.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 25.6,
+        "avif_kb": 20.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 30.9,
+        "avif_kb": 25.4
+      },
+      {
+        "w": 1200,
+        "webp_kb": 44.6,
+        "avif_kb": 37.2
+      },
+      {
+        "w": 1600,
+        "webp_kb": 64.7,
+        "avif_kb": 55.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\runway-collection-02.jpg"
+  },
+  {
+    "stem": "runway-collection-03",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 17.1,
+        "avif_kb": 13.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 30.6,
+        "avif_kb": 24.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 36.7,
+        "avif_kb": 30.3
+      },
+      {
+        "w": 1200,
+        "webp_kb": 52.3,
+        "avif_kb": 44.4
+      },
+      {
+        "w": 1600,
+        "webp_kb": 77.1,
+        "avif_kb": 65.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\runway-collection-03.jpg"
+  },
+  {
+    "stem": "street-style-bags-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 28.4,
+        "avif_kb": 20.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.5,
+        "avif_kb": 43.8
+      },
+      {
+        "w": 1024,
+        "webp_kb": 92.2,
+        "avif_kb": 72.3
+      }
+    ],
+    "source": "raw-assets\\fashion\\street-style-bags-01.jpg"
+  },
+  {
+    "stem": "street-style-bags-02",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 40.0,
+        "avif_kb": 27.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 86.5,
+        "avif_kb": 60.5
+      },
+      {
+        "w": 1024,
+        "webp_kb": 128.6,
+        "avif_kb": 95.4
+      }
+    ],
+    "source": "raw-assets\\fashion\\street-style-bags-02.jpg"
+  },
+  {
+    "stem": "street-style-bags-03",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 55.7,
+        "avif_kb": 38.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 113.1,
+        "avif_kb": 80.2
+      },
+      {
+        "w": 1024,
+        "webp_kb": 163.0,
+        "avif_kb": 128.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\street-style-bags-03.jpg"
+  },
+  {
+    "stem": "street-style-bags-04",
+    "native": 1080,
+    "widths": [
+      480,
+      768,
+      900,
+      1080
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 38.4,
+        "avif_kb": 24.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 75.9,
+        "avif_kb": 50.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 94.9,
+        "avif_kb": 63.6
+      },
+      {
+        "w": 1080,
+        "webp_kb": 116.3,
+        "avif_kb": 86.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\street-style-bags-04.jpg"
+  },
+  {
+    "stem": "street-style-bags-05",
+    "native": 1080,
+    "widths": [
+      480,
+      768,
+      900,
+      1080
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 32.9,
+        "avif_kb": 23.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 58.3,
+        "avif_kb": 43.4
+      },
+      {
+        "w": 900,
+        "webp_kb": 71.5,
+        "avif_kb": 54.3
+      },
+      {
+        "w": 1080,
+        "webp_kb": 86.9,
+        "avif_kb": 71.6
+      }
+    ],
+    "source": "raw-assets\\fashion\\street-style-bags-05.jpg"
+  },
+  {
+    "stem": "streetwear-sneakers-01",
+    "native": 1080,
+    "widths": [
+      480,
+      768,
+      900,
+      1080
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 50.4,
+        "avif_kb": 30.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 95.6,
+        "avif_kb": 60.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 117.8,
+        "avif_kb": 76.6
+      },
+      {
+        "w": 1080,
+        "webp_kb": 143.2,
+        "avif_kb": 104.1
+      }
+    ],
+    "source": "raw-assets\\fashion\\streetwear-sneakers-01.jpg"
+  },
+  {
+    "stem": "streetwear-sneakers-02",
+    "native": 1080,
+    "widths": [
+      480,
+      768,
+      900,
+      1080
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 44.4,
+        "avif_kb": 26.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 84.6,
+        "avif_kb": 51.9
+      },
+      {
+        "w": 900,
+        "webp_kb": 103.4,
+        "avif_kb": 65.5
+      },
+      {
+        "w": 1080,
+        "webp_kb": 125.7,
+        "avif_kb": 88.2
+      }
+    ],
+    "source": "raw-assets\\fashion\\streetwear-sneakers-02.jpg"
+  },
+  {
+    "stem": "tom-ford-editorial-01",
+    "native": 1080,
+    "widths": [
+      480,
+      768,
+      900,
+      1080
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.9,
+        "avif_kb": 14.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 42.0,
+        "avif_kb": 28.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 52.7,
+        "avif_kb": 36.0
+      },
+      {
+        "w": 1080,
+        "webp_kb": 64.2,
+        "avif_kb": 48.2
+      }
+    ],
+    "source": "raw-assets\\fashion\\tom-ford-editorial-01.jpg"
+  },
+  {
+    "stem": "trinity-collection-01",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 46.7,
+        "avif_kb": 33.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 90.9,
+        "avif_kb": 66.7
+      },
+      {
+        "w": 1024,
+        "webp_kb": 129.6,
+        "avif_kb": 103.0
+      }
+    ],
+    "source": "raw-assets\\fashion\\trinity-collection-01.jpg"
+  },
+  {
+    "stem": "trinity-collection-02",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 31.5,
+        "avif_kb": 22.8
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.7,
+        "avif_kb": 46.2
+      },
+      {
+        "w": 1024,
+        "webp_kb": 92.1,
+        "avif_kb": 72.8
+      }
+    ],
+    "source": "raw-assets\\fashion\\trinity-collection-02.jpg"
+  },
+  {
+    "stem": "trinity-collection-03",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 40.3,
+        "avif_kb": 29.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 79.4,
+        "avif_kb": 59.7
+      },
+      {
+        "w": 1024,
+        "webp_kb": 117.6,
+        "avif_kb": 96.5
+      }
+    ],
+    "source": "raw-assets\\fashion\\trinity-collection-03.jpg"
+  },
+  {
+    "stem": "trinity-collection-04",
+    "native": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 30.1,
+        "avif_kb": 22.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.0,
+        "avif_kb": 45.7
+      },
+      {
+        "w": 1024,
+        "webp_kb": 89.6,
+        "avif_kb": 72.7
+      }
+    ],
+    "source": "raw-assets\\fashion\\trinity-collection-04.jpg"
+  },
+  {
+    "stem": "beauty-edit-01",
+    "native": 1148,
+    "widths": [
+      480,
+      768,
+      900,
+      1148
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 22.8,
+        "avif_kb": 15.8
+      },
+      {
+        "w": 768,
+        "webp_kb": 44.5,
+        "avif_kb": 31.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 56.1,
+        "avif_kb": 39.9
+      },
+      {
+        "w": 1148,
+        "webp_kb": 75.8,
+        "avif_kb": 55.7
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-01.png"
+  },
+  {
+    "stem": "beauty-edit-02",
+    "native": 1148,
+    "widths": [
+      480,
+      768,
+      900,
+      1148
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.6,
+        "avif_kb": 16.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 45.6,
+        "avif_kb": 37.2
+      },
+      {
+        "w": 900,
+        "webp_kb": 59.0,
+        "avif_kb": 49.7
+      },
+      {
+        "w": 1148,
+        "webp_kb": 89.2,
+        "avif_kb": 72.9
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-02.png"
+  },
+  {
+    "stem": "beauty-edit-03",
+    "native": 1147,
+    "widths": [
+      480,
+      768,
+      900,
+      1147
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 30.7,
+        "avif_kb": 19.9
+      },
+      {
+        "w": 768,
+        "webp_kb": 74.8,
+        "avif_kb": 47.3
+      },
+      {
+        "w": 900,
+        "webp_kb": 96.3,
+        "avif_kb": 62.0
+      },
+      {
+        "w": 1147,
+        "webp_kb": 134.6,
+        "avif_kb": 88.4
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-03.png"
+  },
+  {
+    "stem": "beauty-edit-04",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.3,
+        "avif_kb": 18.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 62.8,
+        "avif_kb": 39.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 80.9,
+        "avif_kb": 51.1
+      },
+      {
+        "w": 1199,
+        "webp_kb": 120.0,
+        "avif_kb": 79.3
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-04.png"
+  },
+  {
+    "stem": "beauty-edit-05",
+    "native": 1148,
+    "widths": [
+      480,
+      768,
+      900,
+      1148
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 17.5,
+        "avif_kb": 13.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 34.3,
+        "avif_kb": 24.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 42.7,
+        "avif_kb": 31.2
+      },
+      {
+        "w": 1148,
+        "webp_kb": 58.0,
+        "avif_kb": 43.4
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-05.png"
+  },
+  {
+    "stem": "beauty-edit-06",
+    "native": 1148,
+    "widths": [
+      480,
+      768,
+      900,
+      1148
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 27.2,
+        "avif_kb": 17.8
+      },
+      {
+        "w": 768,
+        "webp_kb": 55.1,
+        "avif_kb": 37.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 69.7,
+        "avif_kb": 48.5
+      },
+      {
+        "w": 1148,
+        "webp_kb": 93.0,
+        "avif_kb": 67.0
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-06.png"
+  },
+  {
+    "stem": "beauty-edit-07",
+    "native": 1222,
+    "widths": [
+      480,
+      768,
+      900,
+      1222
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 19.3,
+        "avif_kb": 14.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 43.7,
+        "avif_kb": 31.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 57.3,
+        "avif_kb": 42.0
+      },
+      {
+        "w": 1222,
+        "webp_kb": 89.9,
+        "avif_kb": 68.7
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-07.png"
+  },
+  {
+    "stem": "beauty-edit-08",
+    "native": 1148,
+    "widths": [
+      480,
+      768,
+      900,
+      1148
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 18.8,
+        "avif_kb": 13.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 35.3,
+        "avif_kb": 26.4
+      },
+      {
+        "w": 900,
+        "webp_kb": 43.0,
+        "avif_kb": 33.5
+      },
+      {
+        "w": 1148,
+        "webp_kb": 60.6,
+        "avif_kb": 46.4
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-08.png"
+  },
+  {
+    "stem": "beauty-edit-09",
+    "native": 1086,
+    "widths": [
+      480,
+      768,
+      900,
+      1086
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.2,
+        "avif_kb": 20.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 65.7,
+        "avif_kb": 46.2
+      },
+      {
+        "w": 900,
+        "webp_kb": 83.1,
+        "avif_kb": 60.6
+      },
+      {
+        "w": 1086,
+        "webp_kb": 108.4,
+        "avif_kb": 81.6
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-09.png"
+  },
+  {
+    "stem": "beauty-edit-10",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 19.6,
+        "avif_kb": 13.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 41.6,
+        "avif_kb": 29.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 53.6,
+        "avif_kb": 38.6
+      },
+      {
+        "w": 1199,
+        "webp_kb": 84.3,
+        "avif_kb": 61.9
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-10.png"
+  },
+  {
+    "stem": "beauty-edit-11",
+    "native": 1086,
+    "widths": [
+      480,
+      768,
+      900,
+      1086
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.0,
+        "avif_kb": 20.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 65.0,
+        "avif_kb": 48.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 82.4,
+        "avif_kb": 62.9
+      },
+      {
+        "w": 1086,
+        "webp_kb": 110.1,
+        "avif_kb": 84.5
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-11.png"
+  },
+  {
+    "stem": "beauty-edit-12",
+    "native": 1086,
+    "widths": [
+      480,
+      768,
+      900,
+      1086
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 31.3,
+        "avif_kb": 19.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 70.7,
+        "avif_kb": 44.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 88.7,
+        "avif_kb": 58.7
+      },
+      {
+        "w": 1086,
+        "webp_kb": 118.8,
+        "avif_kb": 79.1
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-12.png"
+  },
+  {
+    "stem": "beauty-edit-13",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.1,
+        "avif_kb": 14.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 47.9,
+        "avif_kb": 33.9
+      },
+      {
+        "w": 900,
+        "webp_kb": 63.5,
+        "avif_kb": 45.8
+      },
+      {
+        "w": 1199,
+        "webp_kb": 101.4,
+        "avif_kb": 74.1
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-13.png"
+  },
+  {
+    "stem": "beauty-edit-14",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 19.7,
+        "avif_kb": 14.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 44.9,
+        "avif_kb": 33.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 59.8,
+        "avif_kb": 43.7
+      },
+      {
+        "w": 1199,
+        "webp_kb": 91.2,
+        "avif_kb": 69.4
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-14.png"
+  },
+  {
+    "stem": "beauty-edit-15",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 25.1,
+        "avif_kb": 18.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 60.0,
+        "avif_kb": 42.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 78.1,
+        "avif_kb": 57.1
+      },
+      {
+        "w": 1199,
+        "webp_kb": 122.2,
+        "avif_kb": 91.6
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-15.png"
+  },
+  {
+    "stem": "beauty-edit-16",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.2,
+        "avif_kb": 13.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 42.4,
+        "avif_kb": 29.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 55.8,
+        "avif_kb": 38.7
+      },
+      {
+        "w": 1199,
+        "webp_kb": 86.9,
+        "avif_kb": 62.1
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-16.png"
+  },
+  {
+    "stem": "beauty-edit-17",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 16.5,
+        "avif_kb": 12.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 32.1,
+        "avif_kb": 24.2
+      },
+      {
+        "w": 900,
+        "webp_kb": 40.8,
+        "avif_kb": 30.5
+      },
+      {
+        "w": 1199,
+        "webp_kb": 60.4,
+        "avif_kb": 47.3
+      }
+    ],
+    "source": "raw-assets\\beauty\\beauty-edit-17.png"
+  },
+  {
+    "stem": "sultry-fragrance-01",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 32.4,
+        "avif_kb": 21.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.6,
+        "avif_kb": 43.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 76.2,
+        "avif_kb": 54.6
+      },
+      {
+        "w": 1200,
+        "webp_kb": 106.6,
+        "avif_kb": 81.2
+      },
+      {
+        "w": 1600,
+        "webp_kb": 150.5,
+        "avif_kb": 119.2
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-01.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-02",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 32.2,
+        "avif_kb": 21.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 64.5,
+        "avif_kb": 44.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 80.0,
+        "avif_kb": 57.7
+      },
+      {
+        "w": 1200,
+        "webp_kb": 113.9,
+        "avif_kb": 87.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 162.2,
+        "avif_kb": 130.5
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-02.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-03",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 37.9,
+        "avif_kb": 25.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 75.4,
+        "avif_kb": 50.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 90.7,
+        "avif_kb": 64.5
+      },
+      {
+        "w": 1200,
+        "webp_kb": 129.5,
+        "avif_kb": 96.4
+      },
+      {
+        "w": 1600,
+        "webp_kb": 183.7,
+        "avif_kb": 142.6
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-03.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-04",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 35.7,
+        "avif_kb": 23.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 66.4,
+        "avif_kb": 45.4
+      },
+      {
+        "w": 900,
+        "webp_kb": 81.7,
+        "avif_kb": 58.2
+      },
+      {
+        "w": 1200,
+        "webp_kb": 116.8,
+        "avif_kb": 87.0
+      },
+      {
+        "w": 1600,
+        "webp_kb": 164.3,
+        "avif_kb": 129.9
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-04.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-05",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 30.9,
+        "avif_kb": 20.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 59.1,
+        "avif_kb": 41.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 73.0,
+        "avif_kb": 52.1
+      },
+      {
+        "w": 1200,
+        "webp_kb": 105.1,
+        "avif_kb": 79.1
+      },
+      {
+        "w": 1600,
+        "webp_kb": 150.3,
+        "avif_kb": 118.6
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-05.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-06",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 31.3,
+        "avif_kb": 21.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.2,
+        "avif_kb": 43.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 76.0,
+        "avif_kb": 54.9
+      },
+      {
+        "w": 1200,
+        "webp_kb": 107.8,
+        "avif_kb": 82.1
+      },
+      {
+        "w": 1600,
+        "webp_kb": 153.4,
+        "avif_kb": 121.4
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-06.jpg"
+  },
+  {
+    "stem": "sultry-fragrance-07",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 30.5,
+        "avif_kb": 19.5
+      },
+      {
+        "w": 768,
+        "webp_kb": 61.1,
+        "avif_kb": 39.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 76.1,
+        "avif_kb": 50.2
+      },
+      {
+        "w": 1200,
+        "webp_kb": 109.1,
+        "avif_kb": 75.7
+      },
+      {
+        "w": 1600,
+        "webp_kb": 153.1,
+        "avif_kb": 112.1
+      }
+    ],
+    "source": "raw-assets\\beauty\\sultry-fragrance-07.jpg"
+  },
+  {
+    "stem": "haircare-edit-01",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.5,
+        "avif_kb": 18.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 68.6,
+        "avif_kb": 41.2
+      },
+      {
+        "w": 900,
+        "webp_kb": 88.9,
+        "avif_kb": 54.7
+      },
+      {
+        "w": 1199,
+        "webp_kb": 135.4,
+        "avif_kb": 84.7
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-01.png"
+  },
+  {
+    "stem": "haircare-edit-02",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 29.6,
+        "avif_kb": 21.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 62.1,
+        "avif_kb": 46.4
+      },
+      {
+        "w": 900,
+        "webp_kb": 78.6,
+        "avif_kb": 60.2
+      },
+      {
+        "w": 1199,
+        "webp_kb": 116.3,
+        "avif_kb": 89.9
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-02.png"
+  },
+  {
+    "stem": "haircare-edit-03",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 20.7,
+        "avif_kb": 15.2
+      },
+      {
+        "w": 768,
+        "webp_kb": 48.0,
+        "avif_kb": 35.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 63.4,
+        "avif_kb": 46.4
+      },
+      {
+        "w": 1199,
+        "webp_kb": 99.1,
+        "avif_kb": 72.4
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-03.png"
+  },
+  {
+    "stem": "haircare-edit-04",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 22.6,
+        "avif_kb": 15.7
+      },
+      {
+        "w": 768,
+        "webp_kb": 48.5,
+        "avif_kb": 35.5
+      },
+      {
+        "w": 900,
+        "webp_kb": 63.2,
+        "avif_kb": 46.9
+      },
+      {
+        "w": 1199,
+        "webp_kb": 99.6,
+        "avif_kb": 73.1
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-04.png"
+  },
+  {
+    "stem": "haircare-edit-05",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 26.7,
+        "avif_kb": 17.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 58.6,
+        "avif_kb": 39.7
+      },
+      {
+        "w": 900,
+        "webp_kb": 75.3,
+        "avif_kb": 51.6
+      },
+      {
+        "w": 1199,
+        "webp_kb": 111.7,
+        "avif_kb": 79.3
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-05.png"
+  },
+  {
+    "stem": "haircare-edit-06",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 33.6,
+        "avif_kb": 20.6
+      },
+      {
+        "w": 768,
+        "webp_kb": 84.9,
+        "avif_kb": 51.7
+      },
+      {
+        "w": 900,
+        "webp_kb": 114.3,
+        "avif_kb": 69.4
+      },
+      {
+        "w": 1199,
+        "webp_kb": 185.4,
+        "avif_kb": 112.0
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-06.png"
+  },
+  {
+    "stem": "haircare-edit-07",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 24.8,
+        "avif_kb": 15.9
+      },
+      {
+        "w": 768,
+        "webp_kb": 55.7,
+        "avif_kb": 35.8
+      },
+      {
+        "w": 900,
+        "webp_kb": 71.8,
+        "avif_kb": 47.4
+      },
+      {
+        "w": 1199,
+        "webp_kb": 108.1,
+        "avif_kb": 73.8
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-07.png"
+  },
+  {
+    "stem": "haircare-edit-08",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.4,
+        "avif_kb": 15.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 49.3,
+        "avif_kb": 35.7
+      },
+      {
+        "w": 900,
+        "webp_kb": 65.6,
+        "avif_kb": 48.2
+      },
+      {
+        "w": 1199,
+        "webp_kb": 104.8,
+        "avif_kb": 78.2
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-08.png"
+  },
+  {
+    "stem": "haircare-edit-09",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 24.7,
+        "avif_kb": 17.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 59.9,
+        "avif_kb": 41.3
+      },
+      {
+        "w": 900,
+        "webp_kb": 79.3,
+        "avif_kb": 55.8
+      },
+      {
+        "w": 1199,
+        "webp_kb": 130.3,
+        "avif_kb": 90.7
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-09.png"
+  },
+  {
+    "stem": "haircare-edit-10",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 22.6,
+        "avif_kb": 16.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 48.9,
+        "avif_kb": 36.3
+      },
+      {
+        "w": 900,
+        "webp_kb": 65.2,
+        "avif_kb": 48.3
+      },
+      {
+        "w": 1199,
+        "webp_kb": 101.2,
+        "avif_kb": 76.4
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-10.png"
+  },
+  {
+    "stem": "haircare-edit-11",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 23.1,
+        "avif_kb": 15.8
+      },
+      {
+        "w": 768,
+        "webp_kb": 49.8,
+        "avif_kb": 35.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 64.7,
+        "avif_kb": 46.0
+      },
+      {
+        "w": 1199,
+        "webp_kb": 96.2,
+        "avif_kb": 71.3
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-11.png"
+  },
+  {
+    "stem": "haircare-edit-12",
+    "native": 1199,
+    "widths": [
+      480,
+      768,
+      900,
+      1199
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 19.8,
+        "avif_kb": 14.3
+      },
+      {
+        "w": 768,
+        "webp_kb": 48.4,
+        "avif_kb": 35.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 65.1,
+        "avif_kb": 47.9
+      },
+      {
+        "w": 1199,
+        "webp_kb": 104.9,
+        "avif_kb": 78.6
+      }
+    ],
+    "source": "raw-assets\\haircare\\haircare-edit-12.png"
+  },
+  {
+    "stem": "green-door-candle-01",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.5,
+        "avif_kb": 14.4
+      },
+      {
+        "w": 768,
+        "webp_kb": 41.9,
+        "avif_kb": 27.6
+      },
+      {
+        "w": 900,
+        "webp_kb": 51.9,
+        "avif_kb": 35.2
+      },
+      {
+        "w": 1200,
+        "webp_kb": 72.9,
+        "avif_kb": 52.0
+      },
+      {
+        "w": 1600,
+        "webp_kb": 103.9,
+        "avif_kb": 78.3
+      }
+    ],
+    "source": "raw-assets\\lifestyle\\green-door-candle-01.jpg"
+  },
+  {
+    "stem": "green-door-candle-02",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 21.4,
+        "avif_kb": 15.0
+      },
+      {
+        "w": 768,
+        "webp_kb": 39.5,
+        "avif_kb": 29.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 49.2,
+        "avif_kb": 36.6
+      },
+      {
+        "w": 1200,
+        "webp_kb": 69.7,
+        "avif_kb": 53.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 99.5,
+        "avif_kb": 80.9
+      }
+    ],
+    "source": "raw-assets\\lifestyle\\green-door-candle-02.jpg"
+  },
+  {
+    "stem": "green-door-candle-03",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 25.6,
+        "avif_kb": 16.9
+      },
+      {
+        "w": 768,
+        "webp_kb": 51.0,
+        "avif_kb": 34.3
+      },
+      {
+        "w": 900,
+        "webp_kb": 64.0,
+        "avif_kb": 43.8
+      },
+      {
+        "w": 1200,
+        "webp_kb": 93.7,
+        "avif_kb": 65.5
+      },
+      {
+        "w": 1600,
+        "webp_kb": 131.5,
+        "avif_kb": 97.6
+      }
+    ],
+    "source": "raw-assets\\lifestyle\\green-door-candle-03.jpg"
+  },
+  {
+    "stem": "green-door-candle-04",
+    "native": 1600,
+    "widths": [
+      480,
+      768,
+      900,
+      1200,
+      1600
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 25.3,
+        "avif_kb": 15.1
+      },
+      {
+        "w": 768,
+        "webp_kb": 50.0,
+        "avif_kb": 31.1
+      },
+      {
+        "w": 900,
+        "webp_kb": 62.8,
+        "avif_kb": 39.4
+      },
+      {
+        "w": 1200,
+        "webp_kb": 91.0,
+        "avif_kb": 58.6
+      },
+      {
+        "w": 1600,
+        "webp_kb": 128.0,
+        "avif_kb": 86.3
+      }
+    ],
+    "source": "raw-assets\\lifestyle\\green-door-candle-04.jpg"
+  },
+  {
+    "stem": "hero",
+    "native": 1254,
+    "widths": [
+      480,
+      900,
+      1200,
+      1254
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 14.0,
+        "avif_kb": 11.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 44.8,
+        "avif_kb": 34.7
+      },
+      {
+        "w": 1200,
+        "webp_kb": 71.8,
+        "avif_kb": 58.0
+      },
+      {
+        "w": 1254,
+        "webp_kb": 79.1,
+        "avif_kb": 62.9
+      }
+    ],
+    "source": "raw-assets\\hero\\hero-source.png"
+  },
+  {
+    "stem": "about-me",
+    "native": 900,
+    "widths": [
+      480,
+      700,
+      900
+    ],
+    "variants": [
+      {
+        "w": 480,
+        "webp_kb": 32.9,
+        "avif_kb": 24.9
+      },
+      {
+        "w": 700,
+        "webp_kb": 59.4,
+        "avif_kb": 46.0
+      },
+      {
+        "w": 900,
+        "webp_kb": 90.8,
+        "avif_kb": 68.0
+      }
+    ],
+    "source": "public\\assets\\about\\about-me-900.webp"
+  }
+]

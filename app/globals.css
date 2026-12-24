@@ -128,6 +128,28 @@ section[id] {
   display: none;
 }
 
+/* The same rail, but with a slim visible bar so desktop users can tell it scrolls
+   sideways rather than assuming the row simply ends. */
+.rail-visible {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+  scrollbar-color: var(--line) transparent;
+}
+.rail-visible::-webkit-scrollbar {
+  display: block;
+  height: 3px;
+}
+.rail-visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rail-visible::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+.rail-visible:hover::-webkit-scrollbar-thumb {
+  background: var(--rose);
+}
+
 /* Scroll reveal (see components/Reveal.tsx) */
 .reveal {
   opacity: 0;
@@ -209,3 +231,47 @@ section[id] {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------- surfaces */
+
+/* Cool brushed-silver ground. Neutral by design, so the campaign imagery
+   sitting on it keeps all of the colour and none of the competition. */
+/* Cloud Silver (#CCD1D1), from the Mists silver palette.
+   Smooth, glossy glass-metal: no brushed lines anywhere, only soft gradients
+   and one broad reflection sweeping across the surface. */
+.glass-silver {
+  --steel: #4e5454;
+  background-color: #ccd1d1;
+  background-image:
+    /* the broad gloss that makes it shine */
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0) 26%,
+      rgba(255, 255, 255, 0.62) 42%,
+      rgba(255, 255, 255, 0.12) 52%,
+      rgba(255, 255, 255, 0) 68%
+    ),
+    /* bright sheen falling from the top-left corner */
+    radial-gradient(125% 95% at 10% -20%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 60%),
+    /* soft weight at the far corner, so the sheet reads as a surface */
+    radial-gradient(95% 75% at 106% 114%, rgba(74, 82, 82, 0.2), rgba(0, 0, 0, 0) 62%),
+    /* base: cloud silver, lit from above */
+    linear-gradient(180deg, #e4e8e8 0%, #ccd1d1 48%, #b6bcbc 100%);
+}
+
+.eyebrow-dark {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose, #c87f89);
+}
+
+.eyebrow-steel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--steel, #5f6675);
+}
+

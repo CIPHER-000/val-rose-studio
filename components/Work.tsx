@@ -35,6 +35,7 @@ const FILM_CATEGORY_LABEL: Record<string, string> = {
 function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [near, setNear] = useState(false);
 
   const tryPlay = useCallback(() => {
     const video = videoRef.current;
@@ -76,6 +77,7 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
 
     if (typeof IntersectionObserver === "undefined") {
       inView = true;
+      setNear(true);
       tryPlay();
       startKeeper();
     } else {
@@ -95,7 +97,19 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
         { threshold: 0.2 }
       );
       observer.observe(video);
-      disconnect = () => observer.disconnect();
+      // Only fetch the poster (and the clip) when the rail is about to scroll into
+      // view, so six videos do not pull anything at first paint.
+      const nearObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) setNear(entry.isIntersecting);
+        },
+        { rootMargin: "800px 0px" }
+      );
+      nearObserver.observe(video);
+      disconnect = () => {
+        observer.disconnect();
+        nearObserver.disconnect();
+      };
     }
 
     const onWake = () => {
@@ -137,12 +151,12 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
         <video
           ref={videoRef}
           src={film.src}
+          poster={near ? film.src.replace(/\.mp4$/, "-poster.webp") : undefined}
           muted={muted}
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           tabIndex={-1}
-          onCanPlay={tryPlay}
           className="zoom-img h-full w-full object-cover"
         />
         {/* Click target sits above the video so the clip never eats the click. */}
